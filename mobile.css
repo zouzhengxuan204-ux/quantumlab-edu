@@ -1,0 +1,51 @@
+.more {
+  display: none;
+}
+@media (max-width: 1000px) {
+  footer:not(.expanded) > button:not(.more, .quick, .primary),
+  footer:not(.expanded) > select {
+    display: none;
+  }
+  footer {
+    justify-content: center;
+  }
+  .more {
+    display: block;
+  }
+  footer.expanded {
+    flex-wrap: wrap;
+    max-height: 45dvh;
+    overflow: auto;
+    background: var(--panel);
+    border-radius: 18px 18px 0 0;
+  }
+  footer.expanded output {
+    position: static;
+    transform: none;
+  }
+  .expanded .more {
+    width: 100%;
+  }
+  footer button {
+    padding: 7px;
+  }
+  .head h2 {
+    font-size: 1.1em;
+  }
+}
+@media print {
+  header,
+  button,
+  nav,
+  footer {
+    display: none;
+  }
+  article {
+    max-height: none;
+    overflow: visible;
+  }
+  body {
+    color: black;
+    background: white;
+  }
+}

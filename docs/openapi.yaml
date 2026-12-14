@@ -1,0 +1,33 @@
+openapi: 3.1.0
+info: {title: QuantumLab local API, version: 1.0.0}
+servers: [{url: 'http://127.0.0.1:3100'}]
+paths:
+  /api/v1/algorithms:
+    get:
+      responses:
+        '200':
+          description: Runtime-tested identifiers
+          content:
+            application/json:
+              schema: {type: array, items: {type: string}}
+  /api/v1/run:
+    post:
+      parameters:
+        - {name: X-Lab, in: header, required: true, schema: {type: string, const: '1'}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, changed, runs, message]
+              properties:
+                name: {enum: [ml-kem-512, ml-kem-768, ml-kem-1024, ml-dsa-44, ml-dsa-65, ml-dsa-87]}
+                changed: {type: boolean}
+                runs: {type: integer, minimum: 1, maximum: 25}
+                message: {type: string, maxLength: 500}
+      responses:
+        '200': {description: Timings and byte counts as defined in API.md}
+        '400': {description: Invalid or unsupported request}
+        '429': {description: Rate limited}

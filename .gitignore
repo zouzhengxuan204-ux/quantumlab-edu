@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+!.env.example
+__pycache__/
+.pytest_cache/
+supabase/.branches/
+supabase/.temp/
+*.zip

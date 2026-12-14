@@ -1,0 +1,5 @@
+services:
+  laboratory:
+    build: .
+    ports: ["127.0.0.1:3100:3100"]
+    mem_limit: 512m
