@@ -1,1 +1,0 @@
-Use node notices.mjs to list installed package versions, declared licenses and available root license/notice texts. The lockfile is the package inventory. Preserve the notices with redistributed bundles and review KaTeX font licenses. Open-source research references are not application dependencies unless in the lockfile.

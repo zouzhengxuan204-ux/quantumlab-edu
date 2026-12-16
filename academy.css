@@ -1,0 +1,120 @@
+.academy {
+  width: min(1140px, 96%);
+  margin: 16px auto;
+  max-height: calc(100dvh - 106px);
+  padding: clamp(14px, 2.2vw, 30px);
+  overflow-wrap: anywhere;
+}
+.academy h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.03em;
+  margin: 14px 0;
+}
+.academy section {
+  margin: 10px 0;
+  padding: 15px;
+  background: var(--bg);
+}
+.academy a {
+  display: inline-block;
+  padding: 6px 9px;
+}
+.academy a:hover,
+.academy .deepLink,
+.academy .requires a {
+  color: var(--a);
+  text-decoration: underline;
+}
+.selectors,
+.lessonGrid,
+.knowledge {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.2fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+.selectors select,
+.lessonGrid > * {
+  min-width: 0;
+}
+.lessonGrid {
+  grid-template-columns: 1fr 1.35fr;
+  gap: 24px;
+  border-block: 1px solid var(--line);
+  padding: 18px 0 !important;
+}
+.lessonGrid .visual {
+  margin: 0;
+  background: var(--bg);
+}
+.lessonGrid form {
+  margin: 12px 0 0;
+}
+.lessonGrid h3 {
+  margin-top: 12px;
+}
+.academy input[type="search"],
+.academy #prediction {
+  background: var(--bg);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  width: 100%;
+  padding: 12px;
+}
+.academy #prediction {
+  width: 9em;
+}
+.knowledge {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  align-items: start;
+}
+.knowledge code {
+  font-size: 11px;
+  display: inline-block;
+  color: var(--muted);
+}
+.knowledge .edge {
+  font-weight: 400;
+  border: none;
+  color: var(--a);
+  background: none;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.lessonGrid input[type="range"] {
+  width: 100%;
+}
+.lessonGrid .deepLink,
+.lessonGrid label {
+  display: block;
+  margin: 10px 0;
+}
+.stepLinks {
+  margin-top: 18px;
+}
+.academy .guide {
+  padding: 16px !important;
+}
+@media (max-width: 760px) {
+  .academy {
+    max-height: calc(100dvh - 155px);
+    margin: 6px auto;
+  }
+  .selectors,
+  .lessonGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .academy .flex {
+    gap: 2px;
+  }
+  .academy button {
+    margin: 2px;
+  }
+  .academy h1 {
+    margin: 8px 0;
+  }
+  .academy .selectors select {
+    width: 100%;
+  }
+}

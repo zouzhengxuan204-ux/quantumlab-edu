@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: quantumlab-edu
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: deploy/quantumlab-cloud
+    autoDeployTrigger: off
+    healthCheckPath: /healthz
+    envVars:
+      - key: QL_HOSTED
+        value: "1"
+      - key: QL_EMAIL_OTP
+        value: "1"
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false

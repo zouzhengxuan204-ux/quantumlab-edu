@@ -6,10 +6,8 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run build && tsx server.ts",
     "build": "tsc && vite build",
-    "test": "vitest run",
-    "start": "tsx server.ts --prod",
+    "start": "node --import tsx server.ts",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

@@ -1,38 +1,71 @@
 import { createRoot } from "react-dom/client";
-import { HashRouter, Routes, Route, NavLink } from "react-router-dom";
-import { lazy, Suspense } from "react";
-const Studio = lazy(() => import("./studio")),
-  Labs = lazy(() => import("./labs")),
-  Classroom = lazy(() => import("./classroom"));
+import {
+  HashRouter,
+  Routes,
+  Route,
+  NavLink,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
 import { lang, tr } from "./language";
+import { init, useAuth, remember, logout } from "./session";
+import Login from "./login";
 import "./education.css";
-const cloud = !!(
-  import.meta.env.VITE_SUPABASE_URL &&
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
-);
 import "./style.css";
 import "./mobile.css";
-function App() {
+const Studio = lazy(() => import("./studio")),
+  Labs = lazy(() => import("./labs")),
+  Classroom = lazy(() => import("./classroom")),
+  Admin = lazy(() => import("./admin"));
+function Redirect() {
+  const loc = useLocation();
+  useEffect(() => remember(loc.pathname + loc.search), [loc]);
+  return <Navigate replace to="/login" />;
+}
+function Loading() {
   return (
-    <HashRouter>
-      <header>
+    <div role="status" className="authLoading">
+      ◈ QuantumLab ·{" "}
+      {tr("Verifying session…", "正在验证登录状态…", "Mengesahkan sesi…")}
+    </div>
+  );
+}
+function App() {
+  const auth = useAuth();
+  if (auth.status === "busy") return <Loading />;
+  const ready = auth.status === "ready" && !!auth.owner;
+  const denied = (
+    <article role="alert">
+      {tr("Access denied", "无权访问", "Akses ditolak")}{" "}
+      <NavLink to="/">{tr("Laboratory", "实验室", "Makmal")}</NavLink>
+    </article>
+  );
+  return (
+    <HashRouter key={auth.owner || "login"}>
+      <header className={ready ? "" : "authHeader"}>
         <strong>◈ QuantumLab</strong>
-        <nav>
-          {cloud && (
+        {ready && (
+          <nav>
             <NavLink to="/Classroom">
               {tr("Classroom", "课堂", "Kelas")}
             </NavLink>
-          )}
-          {["Laboratory", "Academy", "BB84", "PQC", "Progress"].map((x, i) => (
-            <NavLink key={x} to={i ? "/" + x : "/"}>
-              {tr(
-                x,
-                ["实验室", "学院", "BB84", "PQC", "进度"][i],
-                ["Makmal", "Akademi", "BB84", "PQC", "Kemajuan"][i],
-              )}
-            </NavLink>
-          ))}
-        </nav>
+            {["Laboratory", "Academy", "BB84", "PQC", "Progress"].map(
+              (x, i) => (
+                <NavLink key={x} to={i ? "/" + x : "/"}>
+                  {tr(
+                    x,
+                    ["实验室", "学院", "BB84", "PQC", "进度"][i],
+                    ["Makmal", "Akademi", "BB84", "PQC", "Kemajuan"][i],
+                  )}
+                </NavLink>
+              ),
+            )}
+            {auth.role === "administrator" && (
+              <NavLink to="/admin">{tr("Admin", "管理", "Admin")}</NavLink>
+            )}
+          </nav>
+        )}
         <select
           aria-label="Language"
           value={lang}
@@ -51,41 +84,50 @@ function App() {
         <button onClick={() => document.body.classList.toggle("light")}>
           ◐ {tr("Theme", "主题", "Tema")}
         </button>
-        <button onClick={() => document.body.classList.toggle("large")}>
-          {tr("Present", "演示", "Bentang")}
-        </button>
+        {ready && (
+          <>
+            <button onClick={() => document.body.classList.toggle("large")}>
+              {tr("Present", "演示", "Bentang")}
+            </button>
+            <button data-testid="logout" onClick={logout}>
+              {tr("Logout", "退出", "Log keluar")}
+            </button>
+          </>
+        )}
       </header>
-      <Suspense
-        fallback={
-          <p role="status">{tr("Loading…", "加载中…", "Memuatkan…")}</p>
-        }
-      >
-        <Routes>
-          {cloud && <Route path="/lecturer/:page" element={<Classroom />} />}
-          {cloud && <Route path="/Classroom" element={<Classroom />} />}
-          <Route
-            path="/"
-            element={
-              cloud && location.search.includes("recover=1") ? (
-                <Classroom />
-              ) : (
-                <Studio />
-              )
-            }
-          />
-          <Route
-            path="/:lab"
-            element={
-              cloud && location.search.includes("recover=1") ? (
-                <Classroom />
-              ) : (
-                <Labs />
-              )
-            }
-          />
-        </Routes>
+      <Suspense fallback={<Loading />}>
+        {ready ? (
+          <Routes>
+            <Route
+              path="/lecturer/:page"
+              element={
+                auth.role === "lecturer" || auth.role === "administrator" ? (
+                  <Classroom />
+                ) : (
+                  denied
+                )
+              }
+            />
+            <Route
+              path="/admin"
+              element={auth.role === "administrator" ? <Admin /> : denied}
+            />
+            <Route path="/Classroom" element={<Classroom />} />
+            <Route path="/" element={<Studio />} />
+            {["Academy", "BB84", "PQC", "Progress"].map((x) => (
+              <Route key={x} path={"/" + x} element={<Labs lab={x} />} />
+            ))}
+            <Route path="*" element={<Navigate replace to="/" />} />
+          </Routes>
+        ) : (
+          <Routes>
+            <Route path="/login" element={<Login issue={auth.issue} />} />
+            <Route path="*" element={<Redirect />} />
+          </Routes>
+        )}
       </Suspense>
     </HashRouter>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
+init();

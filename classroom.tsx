@@ -1,7 +1,9 @@
-import {recoveryLink} from './session'
+import { lessons, modules, byId, paths } from "./curriculum";
+import PathPlanner from "./path-planner";
+import { translate as T } from "./guide";
 import { tx } from "./i18n";
-import { db, circuitKey } from "./session";
-import { useState as state, useEffect, useRef, type FormEvent } from "react";
+import { db, circuitKey, useOwner } from "./session";
+import { useState as state, useEffect, type FormEvent } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import QR from "qrcode";
 import { tr as t, lang } from "./language";
@@ -9,6 +11,24 @@ import { download } from "./ui";
 import { simulate, reduced, schema, abs } from "@ql/engine";
 import Sphere from "./sphere";
 type Row = Record<string, any>;
+// Translate generated text only while it still matches the original curriculum.
+// Keep instructor text and older published versions as assigned.
+function localizedTask(row: Row) {
+  const l = row.path_id ? byId.get(row.module) : undefined;
+  if (!l) return row;
+  const matches = (["en", "zh-CN", "ms"] as const).some(
+    (lang) =>
+      l.title[lang] === row.title &&
+      l.experiments.map((e) => e.guide[lang]).join("\n") === row.instructions,
+  );
+  return matches
+    ? {
+        ...row,
+        title: T(l.title),
+        instructions: l.experiments.map((e) => T(e.guide)).join("\n"),
+      }
+    : row;
+}
 async function rpc(action: string, p: Row = {}) {
   if (!p.course) delete p.course;
   const r = await db!.rpc("lab", { action, p });
@@ -74,89 +94,8 @@ const labels = t(
   "Ringkasan|Kursus|Pelajar|Pelajaran|Eksperimen|Tugasan|Kuiz|Penyerahan|Gred|Analitik|Kelas langsung|Laporan|Tetapan",
 ).split("|");
 export default function Classroom() {
-  const [user, U] = state(""),
-    [mode, M] = state("login"),
-    [msg, S] = state("");
-  useEffect(() => {
-    if (!db) return;
-    let { data } = db.auth.onAuthStateChange((event, s) => {
-      U(s?.user.id || "");
-      if (event === "PASSWORD_RECOVERY" || (event==="INITIAL_SESSION" && s && recoveryLink && location.search.includes("recover=1"))) M("reset");
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
-  if (user && mode !== "reset") return <School key={user} user={user} />;
-  return (
-    <article className="school">
-      <h1>{t("Classroom", "课堂", "Kelas")}</h1>
-      <Form
-        label={t("Continue", "继续", "Teruskan")}
-        run={async (p) => {
-          const auth = db!.auth,
-            creds = { email: p.email, password: p.password };
-          const r =
-            mode === "login"
-              ? await auth.signInWithPassword(creds)
-              : mode === "register"
-                ? await auth.signUp(creds)
-                : mode === "reset"
-                  ? await auth.updateUser({ password: p.password })
-                  : await auth.resetPasswordForEmail(p.email, {
-                      redirectTo: location.origin + "/?recover=1",
-                    });
-          if (r.error) throw r.error;
-          if (mode === "reset") {
-            history.replaceState(null, "", "/#/Classroom");
-            M("login");
-          } else if (mode !== "login")
-            S(t("Check your email.", "请查收邮件。", "Semak e-mel."));
-        }}
-      >
-        {mode !== "reset" && (
-          <input
-            aria-label={t("Email", "邮箱", "E-mel")}
-            autoComplete="email"
-            name="email"
-            type="email"
-            required
-            placeholder={t("Email", "邮箱", "E-mel")}
-          />
-        )}
-        {mode !== "recover" && (
-          <input
-            aria-label={t("Password", "密码", "Kata laluan")}
-            autoComplete={
-              mode === "login" ? "current-password" : "new-password"
-            }
-            name="password"
-            type="password"
-            minLength={8}
-            required
-            placeholder={t("Password", "密码", "Kata laluan")}
-          />
-        )}
-      </Form>
-      {["login", "register", "recover"].map((m, i) => (
-        <button
-          key={m}
-          className={mode === m ? "on" : ""}
-          onClick={() => {
-            M(m);
-            S("");
-          }}
-        >
-          {
-            [
-              t("Login", "登录", "Log masuk"),
-              t("Register", "注册", "Daftar"),
-              t("Forgot password", "忘记密码", "Lupa kata laluan"),
-            ][i]
-          }
-        </button>
-      ))}
-      {msg}
-    </article>
-  );
+  const user = useOwner();
+  return user ? <School key={user} user={user} /> : null;
 }
 function History({ course, work }: { course: string; work: string }) {
   const [rows, set] = state<Row[]>(),
@@ -238,6 +177,82 @@ function Questions({ editing, solution }: { editing: Row; solution?: Row }) {
     </fieldset>
   );
 }
+function CurriculumPicker({ initial }: { initial?: string }) {
+  const [tag, set] = state(initial || ""),
+    [path, P] = state("all");
+  const selected = paths.find((x) => x.id === path)!;
+  return (
+    <fieldset>
+      <legend>
+        {t("Attach curriculum activity", "关联课程实验", "Pautkan aktiviti")}
+      </legend>
+      <select
+        aria-label={t("Path", "学习路径", "Laluan")}
+        value={path}
+        onChange={(e) => {
+          P(e.target.value);
+          set("");
+        }}
+      >
+        {paths.map((p) => (
+          <option key={p.id} value={p.id}>
+            {T(p.title)}
+          </option>
+        ))}
+      </select>
+      <select
+        aria-label={t("Activity", "实验", "Aktiviti")}
+        value={byId.has(tag) ? tag : ""}
+        onChange={(e) => {
+          const id = e.target.value,
+            l = byId.get(id);
+          set(id);
+          const form = e.target.form;
+          if (form && l) {
+            const title = form.elements.namedItem("title") as HTMLInputElement;
+            const desc = form.elements.namedItem(
+              "instructions",
+            ) as HTMLTextAreaElement;
+            const old = byId.get(tag);
+            if (!title.value || (old && title.value === T(old.title)))
+              title.value = T(l.title);
+            if (
+              !desc.value ||
+              (old &&
+                desc.value ===
+                  old.experiments.map((e) => T(e.guide)).join("\n"))
+            )
+              desc.value = l.experiments.map((e) => T(e.guide)).join("\n");
+          }
+        }}
+      >
+        <option value="">
+          {t("Custom module", "自定义模块", "Modul tersuai")}
+        </option>
+        {modules
+          .filter((m) => selected.modules.includes(m.id))
+          .map((m) => (
+            <optgroup label={T(m.title)} key={m.id}>
+              {lessons
+                .filter((l) => l.module === m.id)
+                .map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.id} · {T(l.title)}
+                  </option>
+                ))}
+            </optgroup>
+          ))}
+      </select>
+      <input
+        name="module"
+        placeholder={tx("Module")}
+        value={tag}
+        readOnly={byId.has(tag)}
+        onChange={(e) => set(e.target.value)}
+      />
+    </fieldset>
+  );
+}
 function School({ user }: { user: string }) {
   const loc = useLocation(),
     page = loc.pathname.split("/").pop()!,
@@ -314,7 +329,7 @@ function School({ user }: { user: string }) {
     mine = view?.mine,
     c = view?.course,
     work: Row[] = view?.work || [],
-    tasks: Row[] = view?.tasks || [],
+    tasks: Row[] = (view?.tasks || []).map(localizedTask),
     members: Row[] = view?.members || [],
     name = (id: string) =>
       members.find((m) => m.id === id)?.name || id.slice(0, 8);
@@ -333,9 +348,6 @@ function School({ user }: { user: string }) {
             ? t("Lecturer dashboard", "教师管理", "Papan pensyarah")
             : t("Student classroom", "学生课堂", "Kelas pelajar")}
         </h2>
-        <button onClick={() => db!.auth.signOut()}>
-          {t("Logout", "退出", "Log keluar")}
-        </button>
       </div>
       {teacher && (
         <div>
@@ -467,6 +479,99 @@ function School({ user }: { user: string }) {
             <>
               <h2>{c.title}</h2>
               <p>{c.description}</p>
+              {mine &&
+                !c.archived &&
+                (dashboard || page === "lessons" || page === "experiments") && (
+                  <details key={course} data-testid="class-planner">
+                    <summary>
+                      {t(
+                        "Create and assign a learning path",
+                        "编排与分配学习路径",
+                        "Bina dan tugaskan laluan",
+                      )}
+                    </summary>
+                    <PathPlanner
+                      owner={user}
+                      courseName={c.title}
+                      assigned={tasks.map((a) => a.path_id).filter(Boolean)}
+                      publish={(p) => act("assign_path", p)}
+                    />
+                  </details>
+                )}
+              {[
+                ...new Set(
+                  tasks.filter((a) => a.path_id).map((a) => a.path_id),
+                ),
+              ].map((pid) => {
+                const list = tasks
+                  .filter((a) => a.path_id === pid)
+                  .sort((a, b) => a.path_position - b.path_position);
+                const completed = list.filter((a) =>
+                  work.some((w) => w.assignment_id === a.id),
+                );
+                const current = list.find((a) => !completed.includes(a));
+                const first = list[0];
+                return (
+                  <div
+                    key={pid}
+                    className="pathSummary"
+                    data-testid="class-sequence"
+                  >
+                    <strong>{first.path_title}</strong>
+                    {mine ? (
+                      <span>
+                        {" "}
+                        · {first.path_length}{" "}
+                        {t("experiments", "项实验", "eksperimen")}
+                        {!c.archived && (
+                          <button
+                            data-testid="path-visibility"
+                            aria-pressed={first.published}
+                            onClick={() =>
+                              click("path_visibility", {
+                                path_id: pid,
+                                published: !first.published,
+                              })
+                            }
+                          >
+                            {first.published
+                              ? t(
+                                  "Unpublish path",
+                                  "撤下路径",
+                                  "Tarik balik laluan",
+                                )
+                              : t(
+                                  "Republish path",
+                                  "重新发布路径",
+                                  "Terbitkan semula",
+                                )}
+                          </button>
+                        )}
+                      </span>
+                    ) : (
+                      <>
+                        <progress
+                          max={first.path_length}
+                          value={completed.length}
+                        />
+                        {completed.length}/{first.path_length}
+                        {current && (
+                          <button
+                            onClick={() =>
+                              document
+                                .getElementById("task-" + current.id)
+                                ?.scrollIntoView({ block: "center" })
+                            }
+                          >
+                            {t("Go to assignment", "前往作业", "Buka tugasan")}{" "}
+                            · {current.title}
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </div>
+                );
+              })}
               {mine && (dashboard || page === "courses") && (
                 <>
                   <Code kind="invite" value={c.code} />
@@ -679,11 +784,7 @@ function School({ user }: { user: string }) {
                     placeholder={tx("Title")}
                     defaultValue={editing.title}
                   />
-                  <input
-                    name="module"
-                    placeholder={tx("Module")}
-                    defaultValue={editing.module}
-                  />
+                  <CurriculumPicker initial={editing.module} />
                   <textarea
                     name="instructions"
                     required
@@ -741,19 +842,31 @@ function School({ user }: { user: string }) {
               {tasks
                 .filter((a) => !kind[page] || a.kind === kind[page])
                 .map((a) => (
-                  <section key={a.id}>
+                  <section key={a.id} id={"task-" + a.id}>
                     <small>
+                      {a.path_id && (
+                        <>
+                          {a.path_title} · {a.path_position}/{a.path_length}{" "}
+                          ·{" "}
+                        </>
+                      )}
                       {a.module} / {a.kind}
                     </small>
                     <h3>{a.title}</h3>
-                    <p>{a.instructions}</p>
+                    <p style={{ whiteSpace: "pre-line" }}>{a.instructions}</p>
+                    {byId.has(a.module) && (
+                      <NavLink to={"/Academy?lesson=" + a.module}>
+                        {t("Open activity", "打开实验", "Buka aktiviti")} ·{" "}
+                        {T(byId.get(a.module)!.title)} ↗
+                      </NavLink>
+                    )}
                     {a.due &&
                       new Date(a.due).toLocaleString(
                         document.documentElement.lang,
                       )}
                     {mine ? (
                       <>
-                        {kind[page] && (
+                        {kind[page] && !a.path_id && (
                           <button
                             disabled={
                               !!a.prompts &&
@@ -764,14 +877,19 @@ function School({ user }: { user: string }) {
                             {tx("Edit")}
                           </button>
                         )}
-                        <button
-                          onClick={() => click("publish", { task: a.id })}
-                        >
-                          {a.published
-                            ? t("Unpublish", "取消发布", "Tarik balik")
-                            : t("Publish", "发布", "Terbit")}
-                        </button>
+                        {!a.path_id && (
+                          <button
+                            onClick={() => click("publish", { task: a.id })}
+                          >
+                            {a.published
+                              ? t("Unpublish", "取消发布", "Tarik balik")
+                              : t("Publish", "发布", "Terbit")}
+                          </button>
+                        )}
                       </>
+                    ) : !a.retry &&
+                      work.some((w) => w.assignment_id === a.id) ? (
+                      <p>✓ {t("Submitted", "已提交", "Telah dihantar")}</p>
                     ) : (
                       <Form
                         label={t("Submit", "提交", "Hantar")}

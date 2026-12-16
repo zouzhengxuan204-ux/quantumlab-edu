@@ -1,0 +1,3603 @@
+{
+  "schemaVersion": 1,
+  "paths": [
+    {
+      "id": "intro",
+      "title": {
+        "en": "Original foundations",
+        "zh-CN": "原有基础课",
+        "ms": "Asas asal"
+      },
+      "modules": [
+        "M01"
+      ]
+    },
+    {
+      "id": "core",
+      "title": {
+        "en": "Quantum core",
+        "zh-CN": "量子计算核心",
+        "ms": "Teras kuantum"
+      },
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ]
+    },
+    {
+      "id": "network",
+      "title": {
+        "en": "Communication & security",
+        "zh-CN": "通信与安全",
+        "ms": "Komunikasi dan keselamatan"
+      },
+      "modules": [
+        "M12",
+        "M13",
+        "M14"
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": {
+        "en": "Research electives",
+        "zh-CN": "研究选修",
+        "ms": "Elektif penyelidikan"
+      },
+      "modules": [
+        "M15",
+        "M16"
+      ]
+    },
+    {
+      "id": "all",
+      "title": {
+        "en": "All modules",
+        "zh-CN": "全部模块",
+        "ms": "Semua modul"
+      },
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M01",
+      "title": {
+        "en": "Mathematical foundations",
+        "zh-CN": "数学基础",
+        "ms": "Asas matematik"
+      },
+      "track": "core"
+    },
+    {
+      "id": "M02",
+      "title": {
+        "en": "Quantum mechanics",
+        "zh-CN": "量子力学",
+        "ms": "Mekanik kuantum"
+      },
+      "track": "core"
+    },
+    {
+      "id": "M03",
+      "title": {
+        "en": "Quantum information theory",
+        "zh-CN": "量子信息论",
+        "ms": "Teori maklumat kuantum"
+      },
+      "track": "core"
+    },
+    {
+      "id": "M04",
+      "title": {
+        "en": "Qubits and the Bloch sphere",
+        "zh-CN": "量子比特与布洛赫球",
+        "ms": "Kubit dan sfera Bloch"
+      },
+      "track": "core"
+    },
+    {
+      "id": "M05",
+      "title": {
+        "en": "Quantum gates",
+        "zh-CN": "量子门",
+        "ms": "Get kuantum"
+      },
+      "track": "core"
+    },
+    {
+      "id": "M06",
+      "title": {
+        "en": "Quantum circuits",
+        "zh-CN": "量子电路",
+        "ms": "Litar kuantum"
+      },
+      "track": "core"
+    },
+    {
+      "id": "M07",
+      "title": {
+        "en": "Algorithms and complexity",
+        "zh-CN": "算法与复杂度",
+        "ms": "Algoritma dan kerumitan"
+      },
+      "track": "core"
+    },
+    {
+      "id": "M08",
+      "title": {
+        "en": "Quantum hardware",
+        "zh-CN": "量子硬件",
+        "ms": "Perkakasan kuantum"
+      },
+      "track": "elective"
+    },
+    {
+      "id": "M09",
+      "title": {
+        "en": "Simulation and noise",
+        "zh-CN": "仿真与噪声",
+        "ms": "Simulasi dan hingar"
+      },
+      "track": "core"
+    },
+    {
+      "id": "M10",
+      "title": {
+        "en": "Error correction and fault tolerance",
+        "zh-CN": "纠错与容错",
+        "ms": "Pembetulan ralat dan toleransi kesalahan"
+      },
+      "track": "advanced"
+    },
+    {
+      "id": "M11",
+      "title": {
+        "en": "Programming and compilation",
+        "zh-CN": "编程与编译",
+        "ms": "Pengaturcaraan dan kompilasi"
+      },
+      "track": "elective"
+    },
+    {
+      "id": "M12",
+      "title": {
+        "en": "Communication and networking",
+        "zh-CN": "通信与网络",
+        "ms": "Komunikasi dan rangkaian"
+      },
+      "track": "elective"
+    },
+    {
+      "id": "M13",
+      "title": {
+        "en": "Cryptography and QKD",
+        "zh-CN": "密码学与量子密钥分发",
+        "ms": "Kriptografi dan QKD"
+      },
+      "track": "elective"
+    },
+    {
+      "id": "M14",
+      "title": {
+        "en": "Post-quantum cryptography",
+        "zh-CN": "后量子密码学",
+        "ms": "Kriptografi pascakuantum"
+      },
+      "track": "elective"
+    },
+    {
+      "id": "M15",
+      "title": {
+        "en": "Quantum machine learning",
+        "zh-CN": "量子机器学习",
+        "ms": "Pembelajaran mesin kuantum"
+      },
+      "track": "advanced"
+    },
+    {
+      "id": "M16",
+      "title": {
+        "en": "Applications and research",
+        "zh-CN": "应用与研究",
+        "ms": "Aplikasi dan penyelidikan"
+      },
+      "track": "advanced"
+    }
+  ],
+  "academic": [
+    {
+      "id": "A0",
+      "name": "MIT 18.435J",
+      "url": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/"
+    },
+    {
+      "id": "A1",
+      "name": "Stanford CS269Q",
+      "url": "https://cs269q.stanford.edu/syllabus.html"
+    },
+    {
+      "id": "A2",
+      "name": "Berkeley C191",
+      "url": "https://www2.eecs.berkeley.edu/Courses/CSC191/"
+    },
+    {
+      "id": "A3",
+      "name": "Harvard CS231",
+      "url": "https://anuraganshu.seas.harvard.edu/sites/g/files/omnuum6156/files/anshu/files/lecs.pdf#page=1"
+    },
+    {
+      "id": "A4",
+      "name": "Caltech Ph/CS 219",
+      "url": "https://www.catalog.caltech.edu/current/2026-27/department/Ph/"
+    },
+    {
+      "id": "A5",
+      "name": "Princeton COS396",
+      "url": "https://www.cs.princeton.edu/courses/archive/fall26/cos396/syllabus"
+    },
+    {
+      "id": "A6",
+      "name": "Maryland CMSC657",
+      "url": "https://app.testudo.umd.edu/soc/202608/CMSC/CMSC657"
+    },
+    {
+      "id": "A7",
+      "name": "Yale APHY 6600",
+      "url": "https://catalog.yale.edu/gsas/degree-granting-departments-programs/applied-physics/"
+    },
+    {
+      "id": "A8",
+      "name": "UCSB CMPSC190H",
+      "url": "https://qcd-lab.cs.ucsb.edu/courses"
+    },
+    {
+      "id": "A9",
+      "name": "Chicago CMSC19928",
+      "url": "https://course-info.cs.uchicago.edu/static/cmsc-courses-descriptions.html"
+    },
+    {
+      "id": "A10",
+      "name": "Hu et al. · Bloch sphere",
+      "url": "https://arxiv.org/abs/2403.01047"
+    },
+    {
+      "id": "A11",
+      "name": "Devitt et al. · QEC",
+      "url": "https://arxiv.org/abs/0905.2794"
+    },
+    {
+      "id": "A12",
+      "name": "Kohnle & Rizzoli · QKD",
+      "url": "https://doi.org/10.1088/1361-6404/aa62c8"
+    },
+    {
+      "id": "A13",
+      "name": "Pérez-Ramos et al. · Lattices",
+      "url": "https://doi.org/10.1007/s44322-026-00068-x"
+    },
+    {
+      "id": "A14",
+      "name": "Schuld et al. · Gradients",
+      "url": "https://arxiv.org/abs/1811.11184"
+    },
+    {
+      "id": "A15",
+      "name": "Zhu & Singh · Measurement",
+      "url": "https://doi.org/10.1103/PhysRevSTPER.8.010117"
+    },
+    {
+      "id": "A16",
+      "name": "NIST FIPS 203",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "id": "A17",
+      "name": "NIST FIPS 204",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    },
+    {
+      "id": "A18",
+      "name": "Abhijith et al. · Algorithms",
+      "url": "https://arxiv.org/abs/1804.03719"
+    }
+  ],
+  "github": [
+    {
+      "id": "G41",
+      "name": "numpy/numpy",
+      "url": "https://github.com/numpy/numpy"
+    },
+    {
+      "id": "G18",
+      "name": "KaTeX/KaTeX",
+      "url": "https://github.com/KaTeX/KaTeX"
+    },
+    {
+      "id": "G16",
+      "name": "ManimCommunity/manim",
+      "url": "https://github.com/ManimCommunity/manim"
+    },
+    {
+      "id": "G6",
+      "name": "qutip/qutip",
+      "url": "https://github.com/qutip/qutip"
+    },
+    {
+      "id": "G0",
+      "name": "Qiskit/qiskit",
+      "url": "https://github.com/Qiskit/qiskit"
+    },
+    {
+      "id": "G2",
+      "name": "quantumlib/Cirq",
+      "url": "https://github.com/quantumlib/Cirq"
+    },
+    {
+      "id": "G1",
+      "name": "Qiskit/qiskit-aer",
+      "url": "https://github.com/Qiskit/qiskit-aer"
+    },
+    {
+      "id": "G13",
+      "name": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "id": "G14",
+      "name": "pmndrs/react-three-fiber",
+      "url": "https://github.com/pmndrs/react-three-fiber"
+    },
+    {
+      "id": "G15",
+      "name": "pmndrs/drei",
+      "url": "https://github.com/pmndrs/drei"
+    },
+    {
+      "id": "G4",
+      "name": "microsoft/QuantumKatas",
+      "url": "https://github.com/microsoft/QuantumKatas"
+    },
+    {
+      "id": "G3",
+      "name": "Strilanc/Quirk",
+      "url": "https://github.com/Strilanc/Quirk"
+    },
+    {
+      "id": "G32",
+      "name": "amazon-braket/amazon-braket-sdk-python",
+      "url": "https://github.com/amazon-braket/amazon-braket-sdk-python"
+    },
+    {
+      "id": "G19",
+      "name": "xyflow/xyflow",
+      "url": "https://github.com/xyflow/xyflow"
+    },
+    {
+      "id": "G31",
+      "name": "qiskit-community/qiskit-algorithms",
+      "url": "https://github.com/qiskit-community/qiskit-algorithms"
+    },
+    {
+      "id": "G23",
+      "name": "qiskit-community/qiskit-metal",
+      "url": "https://github.com/qiskit-community/qiskit-metal"
+    },
+    {
+      "id": "G24",
+      "name": "openquantumhardware/qick",
+      "url": "https://github.com/openquantumhardware/qick"
+    },
+    {
+      "id": "G36",
+      "name": "Qiskit/qiskit-ibm-runtime",
+      "url": "https://github.com/Qiskit/qiskit-ibm-runtime"
+    },
+    {
+      "id": "G25",
+      "name": "quantumlib/Stim",
+      "url": "https://github.com/quantumlib/Stim"
+    },
+    {
+      "id": "G26",
+      "name": "oscarhiggott/PyMatching",
+      "url": "https://github.com/oscarhiggott/PyMatching"
+    },
+    {
+      "id": "G38",
+      "name": "qiskit-community/qiskit-qec",
+      "url": "https://github.com/qiskit-community/qiskit-qec"
+    },
+    {
+      "id": "G22",
+      "name": "openqasm/openqasm",
+      "url": "https://github.com/openqasm/openqasm"
+    },
+    {
+      "id": "G27",
+      "name": "sequence-toolbox/SeQUeNCe",
+      "url": "https://github.com/sequence-toolbox/SeQUeNCe"
+    },
+    {
+      "id": "G11",
+      "name": "openssl/openssl",
+      "url": "https://github.com/openssl/openssl"
+    },
+    {
+      "id": "G8",
+      "name": "open-quantum-safe/liboqs",
+      "url": "https://github.com/open-quantum-safe/liboqs"
+    },
+    {
+      "id": "G10",
+      "name": "open-quantum-safe/oqs-provider",
+      "url": "https://github.com/open-quantum-safe/oqs-provider"
+    },
+    {
+      "id": "G5",
+      "name": "PennyLaneAI/pennylane",
+      "url": "https://github.com/PennyLaneAI/pennylane"
+    },
+    {
+      "id": "G34",
+      "name": "qiskit-community/qiskit-machine-learning",
+      "url": "https://github.com/qiskit-community/qiskit-machine-learning"
+    },
+    {
+      "id": "G28",
+      "name": "PennyLaneAI/demos",
+      "url": "https://github.com/PennyLaneAI/demos"
+    },
+    {
+      "id": "G29",
+      "name": "quantumlib/OpenFermion",
+      "url": "https://github.com/quantumlib/OpenFermion"
+    },
+    {
+      "id": "G33",
+      "name": "dwavesystems/dimod",
+      "url": "https://github.com/dwavesystems/dimod"
+    },
+    {
+      "id": "G30",
+      "name": "qiskit-community/qiskit-nature",
+      "url": "https://github.com/qiskit-community/qiskit-nature"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "QC-01-001",
+      "module": "M01",
+      "legacy": 0,
+      "title": {
+        "en": "Scalars",
+        "zh-CN": "标量",
+        "ms": "Skalar"
+      },
+      "concept": {
+        "id": "C-QC-01-001",
+        "summary": {
+          "en": "Scale each entry by the same number.",
+          "zh-CN": "各分量乘以同一标量。",
+          "ms": "Darab semua komponen dengan skalar yang sama."
+        }
+      },
+      "prerequisites": [],
+      "formulas": [
+        {
+          "id": "F-QC-01-001",
+          "tex": "a(1,2)=(a,2a)"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-001",
+        "model": "scalar dilation"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-001",
+          "guide": {
+            "en": "Try −2. Both signs change, unlike a relative phase.",
+            "zh-CN": "试试 −2。两个符号同时改变，区别于相对相位。",
+            "ms": "Cuba −2. Kedua-dua tanda berubah, berbeza daripada fasa relatif."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-001",
+        "example": "2(1,2) = (2,4)",
+        "python": "import numpy as np\na = 2\na * np.array([1,2])"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-001",
+          "text": {
+            "en": "Second entry when a = 3?",
+            "zh-CN": "a=3 时第二个分量是多少？",
+            "ms": "Komponen kedua apabila a=3?"
+          },
+          "answer": 6
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-001",
+        "correction": {
+          "en": "A negative scale also reverses direction.",
+          "zh-CN": "负缩放因子还会反转方向。",
+          "ms": "Skala negatif turut membalikkan arah."
+        }
+      },
+      "objective": {
+        "en": "Scale a state before normalization",
+        "zh-CN": "归一化前缩放向量",
+        "ms": "Skalakan keadaan sebelum penormalan"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-002",
+      "module": "M01",
+      "legacy": 1,
+      "title": {
+        "en": "Vectors",
+        "zh-CN": "向量",
+        "ms": "Vektor"
+      },
+      "concept": {
+        "id": "C-QC-01-002",
+        "summary": {
+          "en": "Ordered entries describe a direction and magnitude.",
+          "zh-CN": "向量的分量决定方向与长度。",
+          "ms": "Komponen menentukan arah dan panjang."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-002-QC-01-001",
+          "concept": "C-QC-01-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-002",
+          "tex": "\\|(3,4)\\|=\\sqrt{9+16}"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-002",
+        "model": "ordered components and norm"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-002",
+          "guide": {
+            "en": "Negate x. Length survives a reflection.",
+            "zh-CN": "把 x 改为相反数。反射不改变长度。",
+            "ms": "Negatifkan x. Pantulan mengekalkan panjang."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-002",
+        "example": "‖(5,12)‖ = 13",
+        "python": "import numpy as np\nnp.linalg.norm([5,12])"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-002",
+          "text": {
+            "en": "Length of (3,4)?",
+            "zh-CN": "(3,4) 的长度是多少？",
+            "ms": "Panjang (3,4)?"
+          },
+          "answer": 5
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-002",
+        "correction": {
+          "en": "Length is nonnegative even if both entries are negative.",
+          "zh-CN": "分量都为负数时，长度仍非负。",
+          "ms": "Panjang kekal tidak negatif walaupun kedua-dua komponen negatif."
+        }
+      },
+      "objective": {
+        "en": "Find a state length",
+        "zh-CN": "计算态向量长度",
+        "ms": "Cari panjang keadaan"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-003",
+      "module": "M01",
+      "legacy": 2,
+      "title": {
+        "en": "Complex numbers",
+        "zh-CN": "复数",
+        "ms": "Nombor kompleks"
+      },
+      "concept": {
+        "id": "C-QC-01-003",
+        "summary": {
+          "en": "Square each component and add to get squared magnitude.",
+          "zh-CN": "实部和虚部的平方和就是模方。",
+          "ms": "Jumlah kuasa dua bahagian nyata dan khayalan memberi modulus kuasa dua."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-003-QC-01-002",
+          "concept": "C-QC-01-002"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-003",
+          "tex": "|a+bi|^2=a^2+b^2"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-003",
+        "model": "complex plane and modulus"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-003",
+          "guide": {
+            "en": "Set x to zero. The imaginary part still contributes.",
+            "zh-CN": "将 x 设为零。虚部仍对模方有贡献。",
+            "ms": "Tetapkan x kepada sifar. Bahagian khayalan masih menyumbang."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-003",
+        "example": "|2−i|² = 5",
+        "python": "import numpy as np\nabs(2-1j)**2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-003",
+          "text": {
+            "en": "Squared magnitude of 1+i?",
+            "zh-CN": "1+i 的模方是多少？",
+            "ms": "Modulus kuasa dua bagi 1+i?"
+          },
+          "answer": 2
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-003",
+        "correction": {
+          "en": "The modulus and its square differ. Use the square for a probability.",
+          "zh-CN": "模与模方不同，计算概率需要模方。",
+          "ms": "Modulus berbeza daripada kuasa duanya. Gunakan kuasa dua untuk kebarangkalian."
+        }
+      },
+      "objective": {
+        "en": "Convert amplitudes to weights",
+        "zh-CN": "将振幅转换为权重",
+        "ms": "Tukar amplitud kepada pemberat"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-004",
+      "module": "M01",
+      "legacy": 3,
+      "title": {
+        "en": "Conjugates",
+        "zh-CN": "复共轭",
+        "ms": "Konjugat kompleks"
+      },
+      "concept": {
+        "id": "C-QC-01-004",
+        "summary": {
+          "en": "Reverse the imaginary component.",
+          "zh-CN": "共轭会反转虚部符号。",
+          "ms": "Konjugat menukar tanda bahagian khayalan."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-004-QC-01-003",
+          "concept": "C-QC-01-003"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-004",
+          "tex": "(a+bi)^*=a-bi"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-004",
+        "model": "reflection in the real axis"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-004",
+          "guide": {
+            "en": "Reflect across the real axis. The real part stays fixed.",
+            "zh-CN": "沿实轴反射，实部保持不变。",
+            "ms": "Pantulkan pada paksi nyata. Bahagian nyata kekal."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-004",
+        "example": "(1−2i)* = 1+2i",
+        "python": "import numpy as np\nnp.conj(1-2j)"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-004",
+          "text": {
+            "en": "Imaginary coefficient after conjugating 2+3i?",
+            "zh-CN": "2+3i 的共轭虚部是多少？",
+            "ms": "Pekali khayalan konjugat 2+3i?"
+          },
+          "answer": -3
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-004",
+        "correction": {
+          "en": "Conjugation changes the imaginary sign only.",
+          "zh-CN": "共轭只改变虚部符号。",
+          "ms": "Konjugat hanya menukar tanda bahagian khayalan."
+        }
+      },
+      "objective": {
+        "en": "Undo a complex phase",
+        "zh-CN": "反转复数的相位",
+        "ms": "Songsangkan fasa kompleks"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-005",
+      "module": "M01",
+      "legacy": 4,
+      "title": {
+        "en": "Matrices",
+        "zh-CN": "矩阵",
+        "ms": "Matriks"
+      },
+      "concept": {
+        "id": "C-QC-01-005",
+        "summary": {
+          "en": "Read the row first and column second, starting at one.",
+          "zh-CN": "先读行再读列，从 1 开始。",
+          "ms": "Baca baris dahulu, kemudian lajur bermula dari 1."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-005-QC-01-002",
+          "concept": "C-QC-01-002"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-005",
+          "tex": "A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-005",
+        "model": "matrix element selector"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-005",
+          "guide": {
+            "en": "Swap the indices. Slider bits count from zero.",
+            "zh-CN": "交换两个索引。滑块的比特从零开始计数。",
+            "ms": "Tukar indeks. Bit peluncur bermula pada sifar."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-005",
+        "example": "A₁₂ = 2",
+        "python": "import numpy as np\nnp.array([[1,2],[3,4]])[0,1]"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-005",
+          "text": {
+            "en": "Entry in row 2, column 1?",
+            "zh-CN": "第 2 行第 1 列是什么？",
+            "ms": "Baris 2 lajur 1?"
+          },
+          "answer": 3
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-005",
+        "correction": {
+          "en": "Changing the order of indices can select another cell.",
+          "zh-CN": "行列下标互换可能选中另一个元素。",
+          "ms": "Menukar indeks boleh memilih unsur lain."
+        }
+      },
+      "objective": {
+        "en": "Read a gate entry",
+        "zh-CN": "读取门矩阵元素",
+        "ms": "Baca unsur matriks get"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-006",
+      "module": "M01",
+      "legacy": 5,
+      "title": {
+        "en": "Matrix multiplication",
+        "zh-CN": "矩阵乘法",
+        "ms": "Pendaraban matriks"
+      },
+      "concept": {
+        "id": "C-QC-01-006",
+        "summary": {
+          "en": "Each output cell pairs a row with a column.",
+          "zh-CN": "逐项相乘，再把结果相加。",
+          "ms": "Darabkan pasangan dan jumlahkan."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-006-QC-01-005",
+          "concept": "C-QC-01-005"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-006",
+          "tex": "(AB)_{ij}=\\sum_k A_{ik}B_{kj}"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-006",
+        "model": "row by column products"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-006",
+          "guide": {
+            "en": "Set x to 1 and y to 0. This selects a row, not a column.",
+            "zh-CN": "设 x 为 1、y 为 0。观察选中的是哪一行。",
+            "ms": "Tetapkan x kepada 1 dan y kepada 0 untuk memilih baris pertama."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-006",
+        "example": "(1,0)B = (3,1)",
+        "python": "import numpy as np\nnp.array([1,0]) @ [[3,1],[4,2]]"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-006",
+          "text": {
+            "en": "Dot product of (1,2) and (3,4)?",
+            "zh-CN": "(1,2) 和 (3,4) 的点积是多少？",
+            "ms": "Hasil darab titik (1,2) dan (3,4)?"
+          },
+          "answer": 11
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-006",
+        "correction": {
+          "en": "Ordinary matrix multiplication is not entrywise multiplication.",
+          "zh-CN": "矩阵乘法需要行列相乘求和，不能按位相乘。",
+          "ms": "Pendaraban matriks bukan pendaraban unsur demi unsur."
+        }
+      },
+      "objective": {
+        "en": "Compose two operations",
+        "zh-CN": "组合两个操作",
+        "ms": "Gabungkan dua operasi"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-007",
+      "module": "M01",
+      "legacy": 6,
+      "title": {
+        "en": "Identity",
+        "zh-CN": "单位矩阵",
+        "ms": "Matriks identiti"
+      },
+      "concept": {
+        "id": "C-QC-01-007",
+        "summary": {
+          "en": "The diagonal preserves each component.",
+          "zh-CN": "单位矩阵保持向量不变。",
+          "ms": "Identiti mengekalkan vektor."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-007-QC-01-005",
+          "concept": "C-QC-01-005"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-007",
+          "tex": "Iv=v"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-007",
+        "model": "identity input and image"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-007",
+          "guide": {
+            "en": "Move the endpoint. An identity operation preserves it even away from zero.",
+            "zh-CN": "拖动端点。恒等操作也保持非零向量。",
+            "ms": "Gerakkan titik hujung. Identiti mengekalkan vektor bukan sifar."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-007",
+        "example": "I(2,−1) = (2,−1)",
+        "python": "import numpy as np\nnp.eye(2) @ [2,-1]"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-007",
+          "text": {
+            "en": "First component of I(4,5)ᵀ?",
+            "zh-CN": "I(4,5)ᵀ 的第一项是多少？",
+            "ms": "Komponen pertama I(4,5)ᵀ?"
+          },
+          "answer": 4
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-007",
+        "correction": {
+          "en": "The identity matrix preserves inputs. It does not fill every entry with one.",
+          "zh-CN": "单位矩阵保留输入，非对角元素为零。",
+          "ms": "Identiti mengekalkan input dan unsur luar pepenjuru ialah sifar."
+        }
+      },
+      "objective": {
+        "en": "Model an idle wire",
+        "zh-CN": "模拟空闲线路",
+        "ms": "Modelkan wayar tanpa get"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-008",
+      "module": "M01",
+      "legacy": 7,
+      "title": {
+        "en": "Unitary matrices",
+        "zh-CN": "酉矩阵",
+        "ms": "Matriks uniter"
+      },
+      "concept": {
+        "id": "C-QC-01-008",
+        "summary": {
+          "en": "A gate preserves length because its adjoint undoes it.",
+          "zh-CN": "酉矩阵的伴随可逆转操作，因此保持长度。",
+          "ms": "Adjoin menyongsangkan operasi dan mengekalkan panjang."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-008-QC-01-006",
+          "concept": "C-QC-01-006"
+        },
+        {
+          "id": "P-QC-01-008-QC-01-007",
+          "concept": "C-QC-01-007"
+        },
+        {
+          "id": "P-QC-01-008-QC-01-004",
+          "concept": "C-QC-01-004"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-008",
+          "tex": "U^\\dagger U=I"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-008",
+        "model": "norm-preserving rotation"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-008",
+          "guide": {
+            "en": "Rotate by 90°. Norm stays one even though the state changes.",
+            "zh-CN": "旋转 90°。态改变了，模长仍为一。",
+            "ms": "Putar 90°. Keadaan berubah tetapi norma kekal satu."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-008",
+        "example": "H†H = I",
+        "python": "import numpy as np\nH=np.array([[1,1],[1,-1]])/np.sqrt(2)\nH.conj().T @ H"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-008",
+          "text": {
+            "en": "Squared norm after H on |0⟩?",
+            "zh-CN": "H 作用于零态后范数平方是多少？",
+            "ms": "Norma kuasa dua selepas H pada keadaan sifar?"
+          },
+          "answer": 1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-008",
+        "correction": {
+          "en": "Preserving length does not require preserving each component.",
+          "zh-CN": "保持模长并不要求保持每个分量。",
+          "ms": "Norma kekal walaupun komponen berubah."
+        }
+      },
+      "objective": {
+        "en": "Check a reversible gate",
+        "zh-CN": "检验可逆量子门",
+        "ms": "Semak get boleh balik"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-009",
+      "module": "M01",
+      "legacy": 8,
+      "title": {
+        "en": "Inner products",
+        "zh-CN": "内积",
+        "ms": "Hasil darab dalam"
+      },
+      "concept": {
+        "id": "C-QC-01-009",
+        "summary": {
+          "en": "Conjugate the first vector before multiplying.",
+          "zh-CN": "先取第一个向量的共轭。",
+          "ms": "Konjugatkan vektor pertama dahulu."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-009-QC-01-004",
+          "concept": "C-QC-01-004"
+        },
+        {
+          "id": "P-QC-01-009-QC-01-002",
+          "concept": "C-QC-01-002"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-009",
+          "tex": "\\langle u|v\\rangle=\\sum u_i^*v_i"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-009",
+        "model": "projection and overlap"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-009",
+          "guide": {
+            "en": "Find 90°. Zero overlap means orthogonality, not a zero vector.",
+            "zh-CN": "找到 90°。零内积表示正交，向量仍可非零。",
+            "ms": "Cari 90°. Hasil sifar menunjukkan keortogonan."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-009",
+        "example": "⟨0|+⟩ = 1/√2",
+        "python": "import numpy as np\nnp.vdot([1,0],np.ones(2)/np.sqrt(2))"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-009",
+          "text": {
+            "en": "Overlap of |0⟩ and |1⟩?",
+            "zh-CN": "零态和一态的内积是多少？",
+            "ms": "Pertindihan sifar dan satu?"
+          },
+          "answer": 0
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-009",
+        "correction": {
+          "en": "Orthogonal nonzero states can have zero inner product.",
+          "zh-CN": "两个非零正交态的内积为零。",
+          "ms": "Keadaan ortogon bukan sifar boleh mempunyai hasil darab dalam sifar."
+        }
+      },
+      "objective": {
+        "en": "Test distinguishability",
+        "zh-CN": "检验可区分性",
+        "ms": "Uji kebolehbezaan"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-010",
+      "module": "M01",
+      "legacy": 9,
+      "title": {
+        "en": "Tensor products",
+        "zh-CN": "张量积",
+        "ms": "Hasil darab tensor"
+      },
+      "concept": {
+        "id": "C-QC-01-010",
+        "summary": {
+          "en": "Pair every component with every other component.",
+          "zh-CN": "每个分量与另一个向量的所有分量配对。",
+          "ms": "Padankan setiap komponen dengan semua komponen lain."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-010-QC-01-002",
+          "concept": "C-QC-01-002"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-010",
+          "tex": "|1\\rangle\\otimes|0\\rangle=|10\\rangle"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-010",
+        "model": "Kronecker product grid"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-010",
+          "guide": {
+            "en": "Swap the wires. The right bit has weight one.",
+            "zh-CN": "交换两条线路。右侧比特的权重为一。",
+            "ms": "Tukar wayar. Bit kanan mempunyai pemberat satu."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-010",
+        "example": "|0⟩ ⊗ |1⟩ = |01⟩",
+        "python": "import numpy as np\nnp.kron([1,0],[0,1])"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-010",
+          "text": {
+            "en": "Decimal index of |10⟩?",
+            "zh-CN": "基态 10 的十进制索引是多少？",
+            "ms": "Indeks perpuluhan bagi 10 binari?"
+          },
+          "answer": 2
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-010",
+        "correction": {
+          "en": "For a tensor product multiply the dimensions.",
+          "zh-CN": "张量积的维度相乘。",
+          "ms": "Darabkan dimensi bagi hasil darab tensor."
+        }
+      },
+      "objective": {
+        "en": "Index a two-wire register",
+        "zh-CN": "定位双比特寄存器",
+        "ms": "Indeks daftar dua bit"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-011",
+      "module": "M01",
+      "legacy": 10,
+      "title": {
+        "en": "Probability",
+        "zh-CN": "概率",
+        "ms": "Kebarangkalian"
+      },
+      "concept": {
+        "id": "C-QC-01-011",
+        "summary": {
+          "en": "Square magnitude to predict frequency.",
+          "zh-CN": "振幅的模方给出概率。",
+          "ms": "Kuasa dua modulus amplitud memberi kebarangkalian."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-011-QC-01-003",
+          "concept": "C-QC-01-003"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-011",
+          "tex": "P(k)=|a_k|^2"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-011",
+        "model": "Born probabilities"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-011",
+          "guide": {
+            "en": "Try ±3. The sign disappears in this basis.",
+            "zh-CN": "分别试 ±3。此基下测量看不到符号。",
+            "ms": "Cuba ±3. Tanda tidak kelihatan dalam asas ini."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-011",
+        "example": "|0.8|² = 0.64",
+        "python": "import numpy as np\nabs(.8)**2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-011",
+          "text": {
+            "en": "Probability for amplitude −0.5?",
+            "zh-CN": "振幅为 −0.5 时概率是多少？",
+            "ms": "Kebarangkalian bagi amplitud −0.5?"
+          },
+          "answer": 0.25
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-011",
+        "correction": {
+          "en": "Negative amplitudes can yield positive probabilities.",
+          "zh-CN": "负振幅也可以对应正概率。",
+          "ms": "Amplitud negatif boleh memberi kebarangkalian positif."
+        }
+      },
+      "objective": {
+        "en": "Predict readout frequencies",
+        "zh-CN": "预测读出频率",
+        "ms": "Ramalkan frekuensi bacaan"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-012",
+      "module": "M01",
+      "legacy": 11,
+      "title": {
+        "en": "Normalization",
+        "zh-CN": "归一化",
+        "ms": "Penormalan"
+      },
+      "concept": {
+        "id": "C-QC-01-012",
+        "summary": {
+          "en": "Divide by the vector length.",
+          "zh-CN": "各分量除以长度。",
+          "ms": "Bahagikan dengan panjang vektor."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-012-QC-01-002",
+          "concept": "C-QC-01-002"
+        },
+        {
+          "id": "P-QC-01-012-QC-01-011",
+          "concept": "C-QC-01-011"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-012",
+          "tex": "(3,4)/5=(0.6,0.8)"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-012",
+        "model": "unit direction and zero exception"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-012",
+          "guide": {
+            "en": "Try (0,0). No normalization exists for zero.",
+            "zh-CN": "试试 (0,0)。零向量无法归一化。",
+            "ms": "Cuba (0,0). Vektor sifar tidak boleh dinormalkan."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-012",
+        "example": "(1,1)/√2 ≈ (0.707,0.707)",
+        "python": "import numpy as np\nnp.ones(2)/np.sqrt(2)"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-012",
+          "text": {
+            "en": "First normalized component?",
+            "zh-CN": "归一化后第一项是多少？",
+            "ms": "Komponen pertama selepas penormalan?"
+          },
+          "answer": 0.6
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-012",
+        "correction": {
+          "en": "Normalize using the Euclidean length, not the sum of entries.",
+          "zh-CN": "归一化要除以欧氏长度，不能直接除以分量和。",
+          "ms": "Bahagi dengan norma Euclid dan bukan jumlah komponen."
+        }
+      },
+      "objective": {
+        "en": "Prepare valid amplitudes",
+        "zh-CN": "制备有效振幅",
+        "ms": "Sediakan amplitud sah"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-013",
+      "module": "M01",
+      "legacy": 12,
+      "title": {
+        "en": "Dirac notation",
+        "zh-CN": "狄拉克符号",
+        "ms": "Notasi Dirac"
+      },
+      "concept": {
+        "id": "C-QC-01-013",
+        "summary": {
+          "en": "Each ket labels a basis vector.",
+          "zh-CN": "右矢标记基向量。",
+          "ms": "Ket menandakan vektor asas."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-013-QC-01-010",
+          "concept": "C-QC-01-010"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-013",
+          "tex": "|01\\rangle=|0\\rangle\\otimes|1\\rangle"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-013",
+        "model": "ket and binary index"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-013",
+          "guide": {
+            "en": "Set only b. The index is one, even with two wires.",
+            "zh-CN": "只将 b 置一。即便有两条线路，索引仍为一。",
+            "ms": "Tetapkan b sahaja. Indeks ialah satu walaupun ada dua wayar."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-013",
+        "example": "|11⟩ ↔ 3",
+        "python": "import numpy as np\nint(\"11\",2)"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-013",
+          "text": {
+            "en": "Value of the rightmost bit?",
+            "zh-CN": "01 的最右位是多少？",
+            "ms": "Bit paling kanan bagi 01?"
+          },
+          "answer": 1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-013",
+        "correction": {
+          "en": "The rightmost digit is the least significant bit here.",
+          "zh-CN": "本平台最右侧是最低有效位。",
+          "ms": "Digit paling kanan ialah bit paling rendah di sini."
+        }
+      },
+      "objective": {
+        "en": "Decode a measured string",
+        "zh-CN": "解析测量比特串",
+        "ms": "Nyahkod rentetan ukuran"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-014",
+      "module": "M01",
+      "legacy": 13,
+      "title": {
+        "en": "Bras and kets",
+        "zh-CN": "左矢与右矢",
+        "ms": "Bra dan ket"
+      },
+      "concept": {
+        "id": "C-QC-01-014",
+        "summary": {
+          "en": "A bra is the conjugate transpose of a ket.",
+          "zh-CN": "左矢是右矢的共轭转置。",
+          "ms": "Bra ialah transpos konjugat ket."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-014-QC-01-013",
+          "concept": "C-QC-01-013"
+        },
+        {
+          "id": "P-QC-01-014-QC-01-004",
+          "concept": "C-QC-01-004"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-014",
+          "tex": "\\langle 0|0\\rangle=1"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-014",
+        "model": "conjugate transpose"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-014",
+          "guide": {
+            "en": "Set y to 2. Transposing alone misses conjugation.",
+            "zh-CN": "设 y 为 2。只转置会漏掉复共轭。",
+            "ms": "Tetapkan y kepada 2. Transpos sahaja mengabaikan konjugat."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-014",
+        "example": "(1,i)† = (1,−i)",
+        "python": "import numpy as np\nnp.array([[1],[1j]]).conj().T"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-014",
+          "text": {
+            "en": "Overlap of |1⟩ with itself?",
+            "zh-CN": "一态与自身的内积是多少？",
+            "ms": "Pertindihan keadaan satu dengan dirinya?"
+          },
+          "answer": 1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-014",
+        "correction": {
+          "en": "A complex bra needs conjugation as well as transposition.",
+          "zh-CN": "复数左矢既要转置也要共轭。",
+          "ms": "Bra kompleks memerlukan konjugat dan transpos."
+        }
+      },
+      "objective": {
+        "en": "Build a measurement bra",
+        "zh-CN": "构造测量左矢",
+        "ms": "Bina bra ukuran"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-015",
+      "module": "M01",
+      "legacy": 14,
+      "title": {
+        "en": "Global phase",
+        "zh-CN": "全局相位",
+        "ms": "Fasa global"
+      },
+      "concept": {
+        "id": "C-QC-01-015",
+        "summary": {
+          "en": "Multiplying every amplitude by one phase preserves predictions.",
+          "zh-CN": "共同相位不改变测量概率。",
+          "ms": "Fasa bersama mengekalkan kebarangkalian."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-015-QC-01-013",
+          "concept": "C-QC-01-013"
+        },
+        {
+          "id": "P-QC-01-015-QC-01-011",
+          "concept": "C-QC-01-011"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-015",
+          "tex": "|e^{iθ}a|^2=|a|^2"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-015",
+        "model": "common phasor pair"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-015",
+          "guide": {
+            "en": "Rotate to 180°. A shared minus sign changes no outcome statistics.",
+            "zh-CN": "旋转到 180°。共同负号不改变测量统计。",
+            "ms": "Putar ke 180°. Tanda negatif bersama mengekalkan statistik."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-015",
+        "example": "i|+⟩ → P(1) = ½",
+        "python": "import numpy as np\nabs(1j/np.sqrt(2))**2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-015",
+          "text": {
+            "en": "Probability of zero in −|0⟩?",
+            "zh-CN": "负零态测得 0 的概率是多少？",
+            "ms": "Kebarangkalian sifar bagi −ket 0?"
+          },
+          "answer": 1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-015",
+        "correction": {
+          "en": "A phase common to every amplitude cancels in measurement probabilities.",
+          "zh-CN": "所有振幅共有的相位会在测量概率中抵消。",
+          "ms": "Fasa sepunya terhapus dalam kebarangkalian ukuran."
+        }
+      },
+      "objective": {
+        "en": "Compare equivalent states",
+        "zh-CN": "比较等价态",
+        "ms": "Bandingkan keadaan setara"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-01-016",
+      "module": "M01",
+      "legacy": 15,
+      "title": {
+        "en": "Relative phase",
+        "zh-CN": "相对相位",
+        "ms": "Fasa relatif"
+      },
+      "concept": {
+        "id": "C-QC-01-016",
+        "summary": {
+          "en": "H mixes signs. H then Z then H maps zero to one.",
+          "zh-CN": "H 混合振幅，Z 改变相对符号。",
+          "ms": "H mencampur amplitud dan Z mengubah tanda relatif."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-01-016-QC-01-015",
+          "concept": "C-QC-01-015"
+        },
+        {
+          "id": "P-QC-01-016-QC-01-008",
+          "concept": "C-QC-01-008"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-01-016",
+          "tex": "HZH=X"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-01-016",
+        "model": "phase and interference outputs"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-01-016",
+          "guide": {
+            "en": "Compare 0° with 180°. H turns a relative sign into a detectable difference.",
+            "zh-CN": "比较 0° 与 180°。H 把相对符号转化成可测差异。",
+            "ms": "Bandingkan 0° dan 180°. H menjadikan tanda relatif boleh diukur."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-01-016",
+        "example": "φ = π/2 → P(0) = ½",
+        "python": "import numpy as np\nabs((1+np.exp(1j*np.pi/2))/2)**2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-01-016",
+          "text": {
+            "en": "Start at zero. Which outcome always follows H, Z, H?",
+            "zh-CN": "从零态依次施加 H、Z、H，必然得到哪个值？",
+            "ms": "H, Z, H pada sifar memberikan nilai apa?"
+          },
+          "answer": 1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-01-016",
+        "correction": {
+          "en": "A change invisible in the Z basis can be detected after H.",
+          "zh-CN": "在 Z 基看不见的相位变化可能在 H 门后显现。",
+          "ms": "Perubahan yang tersembunyi dalam asas Z boleh dilihat selepas H."
+        }
+      },
+      "objective": {
+        "en": "Observe interference",
+        "zh-CN": "观察干涉",
+        "ms": "Perhatikan interferens"
+      },
+      "academic": [
+        "A0",
+        "A6"
+      ],
+      "github": [
+        "G41",
+        "G18",
+        "G16"
+      ]
+    },
+    {
+      "id": "QC-02-001",
+      "module": "M02",
+      "title": {
+        "en": "Projective measurement",
+        "zh-CN": "投影测量",
+        "ms": "Ukuran projektif"
+      },
+      "concept": {
+        "id": "C-QC-02-001",
+        "summary": {
+          "en": "An angle θ from north gives the probability of reading one.",
+          "zh-CN": "从北极转过 θ，投影到一态的模方给出读出 1 的概率。",
+          "ms": "Sudut θ dari utara menentukan kebarangkalian membaca satu."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-02-001-QC-01-011",
+          "concept": "C-QC-01-011"
+        },
+        {
+          "id": "P-QC-02-001-QC-01-012",
+          "concept": "C-QC-01-012"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-02-001",
+          "tex": "P(1)=\\sin^2(\\theta/2)"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-02-001",
+        "model": "born"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-02-001",
+          "guide": {
+            "en": "Compare 0°, 90° and 180°. Repeat on fresh copies.",
+            "zh-CN": "比较 0、90、180 度，使用重新制备的副本。",
+            "ms": "Bandingkan 0°, 90° dan 180° pada salinan baharu."
+          },
+          "lab": "Superposition"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-02-001",
+        "example": "180° → 1",
+        "python": "from math import *\ndef model(x):\n    return sin(radians(x)/2)**2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-02-001",
+          "text": {
+            "en": "Calculate P(1), θ=90°",
+            "zh-CN": "计算 P(1), θ=90°",
+            "ms": "Kira P(1), θ=90°"
+          },
+          "answer": 0.5
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-02-001",
+        "correction": {
+          "en": "One sample cannot reveal a probability.",
+          "zh-CN": "单次结果不能确定概率。",
+          "ms": "Satu sampel tidak menentukan kebarangkalian."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check P(1), θ=90°",
+        "zh-CN": "通过实验验证 P(1), θ=90°",
+        "ms": "Gunakan model untuk menyemak P(1), θ=90°"
+      },
+      "academic": [
+        "A3",
+        "A15"
+      ],
+      "github": [
+        "G6",
+        "G0",
+        "G2"
+      ]
+    },
+    {
+      "id": "QC-03-001",
+      "module": "M03",
+      "title": {
+        "en": "Binary entropy",
+        "zh-CN": "二元熵",
+        "ms": "Entropi binari"
+      },
+      "concept": {
+        "id": "C-QC-03-001",
+        "summary": {
+          "en": "Measure uncertainty of a binary readout in bits.",
+          "zh-CN": "用比特衡量二元读数的不确定性。",
+          "ms": "Ukur ketidakpastian bacaan binari dalam bit."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-03-001-QC-02-001",
+          "concept": "C-QC-02-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-03-001",
+          "tex": "H_2(p)=-p\\log_2 p-(1-p)\\log_2(1-p)"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-03-001",
+        "model": "entropy"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-03-001",
+          "guide": {
+            "en": "Compare p and 1−p. Find the maximum.",
+            "zh-CN": "比较互补概率，寻找峰值。",
+            "ms": "Bandingkan p dengan 1−p dan cari maksimum."
+          },
+          "lab": "Bell pair"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-03-001",
+        "example": "H₂(0)=0",
+        "python": "from math import *\ndef model(x):\n    return sum(-a*log2(a) for a in (x,1-x) if a)"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-03-001",
+          "text": {
+            "en": "Calculate H₂(0.5) / bit",
+            "zh-CN": "计算 H₂(0.5) / bit",
+            "ms": "Kira H₂(0.5) / bit"
+          },
+          "answer": 1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-03-001",
+        "correction": {
+          "en": "A fair measurement alone does not prove a mixed state.",
+          "zh-CN": "均匀的读数不能单独证明是混合态。",
+          "ms": "Bacaan seragam sahaja tidak membuktikan keadaan campuran."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check H₂(0.5) / bit",
+        "zh-CN": "通过实验验证 H₂(0.5) / bit",
+        "ms": "Gunakan model untuk menyemak H₂(0.5) / bit"
+      },
+      "academic": [
+        "A4",
+        "A7"
+      ],
+      "github": [
+        "G0",
+        "G6",
+        "G1"
+      ]
+    },
+    {
+      "id": "QC-04-001",
+      "module": "M04",
+      "title": {
+        "en": "Bloch latitude",
+        "zh-CN": "布洛赫球纬线",
+        "ms": "Latitud Bloch"
+      },
+      "concept": {
+        "id": "C-QC-04-001",
+        "summary": {
+          "en": "The vertical coordinate is the difference of basis probabilities.",
+          "zh-CN": "竖轴坐标等于两个基态概率之差。",
+          "ms": "Koordinat menegak ialah beza kebarangkalian asas."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-04-001-QC-02-001",
+          "concept": "C-QC-02-001"
+        },
+        {
+          "id": "P-QC-04-001-QC-01-016",
+          "concept": "C-QC-01-016"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-04-001",
+          "tex": "z=P(0)-P(1)=\\cos\\theta"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-04-001",
+        "model": "bloch"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-04-001",
+          "guide": {
+            "en": "Move from pole to equator and inspect Z in the 3D lab.",
+            "zh-CN": "从极点移至赤道，对照三维实验室中的 Z。",
+            "ms": "Gerak dari kutub ke khatulistiwa dan semak Z dalam makmal 3D."
+          },
+          "lab": "Superposition"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-04-001",
+        "example": "z(90°)=0",
+        "python": "from math import *\ndef model(x):\n    return cos(radians(x))"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-04-001",
+          "text": {
+            "en": "Calculate z(180°)",
+            "zh-CN": "计算 z(180°)",
+            "ms": "Kira z(180°)"
+          },
+          "answer": -1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-04-001",
+        "correction": {
+          "en": "A zero Z component need not mean a zero vector.",
+          "zh-CN": "Z 分量为零不等于零向量。",
+          "ms": "Komponen Z sifar tidak bererti vektor sifar."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check z(180°)",
+        "zh-CN": "通过实验验证 z(180°)",
+        "ms": "Gunakan model untuk menyemak z(180°)"
+      },
+      "academic": [
+        "A5",
+        "A10"
+      ],
+      "github": [
+        "G13",
+        "G14",
+        "G15"
+      ]
+    },
+    {
+      "id": "QC-05-004",
+      "module": "M05",
+      "title": {
+        "en": "Hadamard gate",
+        "zh-CN": "阿达马门",
+        "ms": "Get Hadamard"
+      },
+      "concept": {
+        "id": "C-QC-05-004",
+        "summary": {
+          "en": "H mixes amplitudes and converts relative phase to population.",
+          "zh-CN": "H 混合振幅，把相对相位转为布居差异。",
+          "ms": "H mencampurkan amplitud dan menukar fasa relatif kepada populasi."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-05-004-QC-04-001",
+          "concept": "C-QC-04-001"
+        },
+        {
+          "id": "P-QC-05-004-QC-01-008",
+          "concept": "C-QC-01-008"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-05-004",
+          "tex": "P_0(HR_z(\\phi)H|0\\rangle)=\\cos^2(\\phi/2)"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-05-004",
+        "model": "hadamard"
+      },
+      "experiments": [
+          {
+            "id": "E-QC-05-004-superposition",
+            "guide": {
+              "en": "Create superposition. Start with |0⟩, apply H and compare the two probabilities before measuring.",
+              "zh-CN": "制备叠加态。从 |0⟩ 出发，施加一次 H，测量前比较两个结果的概率。",
+              "ms": "Cipta superposisi. Mulakan dengan |0⟩, gunakan H dan bandingkan dua kebarangkalian sebelum mengukur."
+            },
+            "lab": "Superposition"
+          },
+          {
+            "id": "E-QC-05-004-inverse",
+            "guide": {
+              "en": "Apply H twice without measuring in between. Step back once and explain why the second H restores |0⟩.",
+              "zh-CN": "连续施加两次 H，中途不测量。退回一步，解释第二次 H 为什么能恢复 |0⟩。",
+              "ms": "Gunakan H dua kali tanpa pengukuran di antaranya. Undur satu langkah dan jelaskan mengapa H kedua memulihkan |0⟩."
+            },
+            "lab": "Double H"
+          },
+        {
+          "id": "E-QC-05-004",
+          "guide": {
+              "en": "Observe interference. Sweep φ from 0° to 180°. Compare the final probabilities with H–Z–H in the full lab.",
+              "zh-CN": "观察干涉。将 φ 从 0° 调至 180°，再与完整实验室中 H–Z–H 的最终概率对照。",
+              "ms": "Perhatikan interferens. Ubah φ dari 0° hingga 180°. Bandingkan kebarangkalian akhir dengan H–Z–H di makmal penuh."
+          },
+          "lab": "Phase flip"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-05-004",
+          "example": "φ = 90° → P(0) = cos²(45°) = 1/2 → P(1) = 1/2",
+        "python": "from math import *\ndef model(x):\n    return cos(radians(x)/2)**2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-05-004",
+          "text": {
+            "en": "Calculate P(0), φ=180°",
+            "zh-CN": "计算 P(0), φ=180°",
+            "ms": "Kira P(0), φ=180°"
+          },
+          "answer": 0
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-05-004",
+        "correction": {
+          "en": "Equal amplitudes can interfere. They are not a classical coin.",
+          "zh-CN": "等振幅能产生干涉，经典硬币不能。",
+          "ms": "Amplitud yang sama boleh berinterferens."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check P(0), φ=180°",
+        "zh-CN": "通过实验验证 P(0), φ=180°",
+        "ms": "Gunakan model untuk menyemak P(0), φ=180°"
+      },
+      "academic": [
+        "A1",
+        "A10"
+      ],
+      "github": [
+        "G0",
+        "G4",
+        "G2"
+      ]
+    },
+    {
+      "id": "QC-06-001",
+      "module": "M06",
+      "title": {
+        "en": "Controlled entanglement",
+        "zh-CN": "受控纠缠",
+        "ms": "Keterbelitan terkawal"
+      },
+      "concept": {
+        "id": "C-QC-06-001",
+        "summary": {
+          "en": "Rotate q0 then apply CX to q1. Read the joint and local states.",
+          "zh-CN": "旋转 q0，再对 q1 施加受控非门。分别读取联合态与局部态。",
+          "ms": "Putar q0 kemudian gunakan CX pada q1. Baca keadaan bersama dan setempat."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-06-001-QC-05-004",
+          "concept": "C-QC-05-004"
+        },
+        {
+          "id": "P-QC-06-001-QC-01-010",
+          "concept": "C-QC-01-010"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-06-001",
+          "tex": "|\\psi\\rangle=\\cos(\\theta/2)|00\\rangle+\\sin(\\theta/2)|11\\rangle"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-06-001",
+        "model": "bell"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-06-001",
+          "guide": {
+            "en": "Find when the reduced state has minimum purity.",
+            "zh-CN": "寻找约化态纯度最低的位置。",
+            "ms": "Cari ketulenan minimum keadaan terturun."
+          },
+          "lab": "Bell pair"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-06-001",
+        "example": "0° → 1",
+        "python": "from math import *\ndef model(x):\n    return 1-sin(radians(x))**2/2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-06-001",
+          "text": {
+            "en": "Calculate Tr(ρ₀²), θ=90°",
+            "zh-CN": "计算 Tr(ρ₀²), θ=90°",
+            "ms": "Kira Tr(ρ₀²), θ=90°"
+          },
+          "answer": 0.5
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-06-001",
+        "correction": {
+          "en": "A pure pair can have mixed marginals.",
+          "zh-CN": "整体纯态可以有混合的局部态。",
+          "ms": "Pasangan tulen boleh mempunyai keadaan setempat campuran."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check Tr(ρ₀²), θ=90°",
+        "zh-CN": "通过实验验证 Tr(ρ₀²), θ=90°",
+        "ms": "Gunakan model untuk menyemak Tr(ρ₀²), θ=90°"
+      },
+      "academic": [
+        "A2",
+        "A1"
+      ],
+      "github": [
+        "G3",
+        "G32",
+        "G19"
+      ]
+    },
+    {
+      "id": "QC-07-001",
+      "module": "M07",
+      "title": {
+        "en": "Grover amplification",
+        "zh-CN": "格罗弗振幅放大",
+        "ms": "Penguatan Grover"
+      },
+      "concept": {
+        "id": "C-QC-07-001",
+        "summary": {
+          "en": "One marked item among four rotates toward success each iteration until it overshoots.",
+          "zh-CN": "四选一时，每轮向目标态旋转，过多轮次会越过目标。",
+          "ms": "Satu sasaran daripada empat dikuatkan sehingga putaran melepasi sasaran."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-07-001-QC-06-001",
+          "concept": "C-QC-06-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-07-001",
+          "tex": "P_k=\\sin^2((2k+1)\\pi/6)"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-07-001",
+        "model": "grover"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-07-001",
+          "guide": {
+            "en": "Compare zero, one and two oracle calls.",
+            "zh-CN": "比较零、一次和两次预言机调用。",
+            "ms": "Bandingkan sifar, satu dan dua panggilan orakel."
+          },
+          "lab": "Grover search"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-07-001",
+        "example": "P₁=1",
+        "python": "from math import *\ndef model(x):\n    return sin((2*x+1)*pi/6)**2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-07-001",
+          "text": {
+            "en": "Calculate P₂",
+            "zh-CN": "计算 P₂",
+            "ms": "Kira P₂"
+          },
+          "answer": 0.25
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-07-001",
+        "correction": {
+          "en": "More iterations can reduce success.",
+          "zh-CN": "增加迭代次数可能降低成功率。",
+          "ms": "Lebih banyak lelaran boleh mengurangkan kejayaan."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check P₂",
+        "zh-CN": "通过实验验证 P₂",
+        "ms": "Gunakan model untuk menyemak P₂"
+      },
+      "academic": [
+        "A3",
+        "A18"
+      ],
+      "github": [
+        "G31",
+        "G0",
+        "G2"
+      ]
+    },
+    {
+      "id": "QC-08-001",
+      "module": "M08",
+      "title": {
+        "en": "Readout calibration",
+        "zh-CN": "读出校准",
+        "ms": "Penentukuran bacaan"
+      },
+      "concept": {
+        "id": "C-QC-08-001",
+        "summary": {
+          "en": "A symmetric detector flips a classical result with probability e.",
+          "zh-CN": "对称探测器以概率 e 翻转经典读数。",
+          "ms": "Pengesan simetri membalikkan bacaan klasik dengan kebarangkalian e."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-08-001-QC-02-001",
+          "concept": "C-QC-02-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-08-001",
+          "tex": "P_{obs}(1)=0.8(1-e)+0.2e"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-08-001",
+        "model": "readout"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-08-001",
+          "guide": {
+            "en": "Increase detector error until the 80% signal disappears.",
+            "zh-CN": "提高探测误差，观察 80% 信号何时消失。",
+            "ms": "Naikkan ralat sehingga isyarat 80% hilang."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-08-001",
+        "example": "e=0.1 → 0.74",
+        "python": "from math import *\ndef model(x):\n    return 0.8*(1-x)+0.2*x"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-08-001",
+          "text": {
+            "en": "Calculate Pobs(1), e=0.5",
+            "zh-CN": "计算 Pobs(1), e=0.5",
+            "ms": "Kira Pobs(1), e=0.5"
+          },
+          "answer": 0.5
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-08-001",
+        "correction": {
+          "en": "These are modeled rates, not hardware data.",
+          "zh-CN": "这里使用假设误差率，没有调用硬件。",
+          "ms": "Kadar ini ialah model tanpa data perkakasan."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check Pobs(1), e=0.5",
+        "zh-CN": "通过实验验证 Pobs(1), e=0.5",
+        "ms": "Gunakan model untuk menyemak Pobs(1), e=0.5"
+      },
+      "academic": [
+        "A8",
+        "A5"
+      ],
+      "github": [
+        "G23",
+        "G24",
+        "G36"
+      ]
+    },
+    {
+      "id": "QC-09-001",
+      "module": "M09",
+      "title": {
+        "en": "Amplitude damping",
+        "zh-CN": "振幅阻尼",
+        "ms": "Redaman amplitud"
+      },
+      "concept": {
+        "id": "C-QC-09-001",
+        "summary": {
+          "en": "Relaxation drains excited population toward zero.",
+          "zh-CN": "弛豫使激发态布居逐渐流向基态。",
+          "ms": "Relaksasi mengurangkan populasi teruja ke arah sifar."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-09-001-QC-08-001",
+          "concept": "C-QC-08-001"
+        },
+        {
+          "id": "P-QC-09-001-QC-06-001",
+          "concept": "C-QC-06-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-09-001",
+          "tex": "P'_1=(1-\\gamma)P_1"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-09-001",
+        "model": "damping"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-09-001",
+          "guide": {
+            "en": "Start from ",
+            "zh-CN": "1⟩. Increase γ and inspect purity.",
+            "ms": "从一态开始，增大 γ 并观察纯度。"
+          },
+          "lab": "noise"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-09-001",
+        "example": "γ=1 → 0",
+        "python": "from math import *\ndef model(x):\n    return 1-x"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-09-001",
+          "text": {
+            "en": "Calculate P′₁, γ=0.3",
+            "zh-CN": "计算 P′₁, γ=0.3",
+            "ms": "Kira P′₁, γ=0.3"
+          },
+          "answer": 0.7
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-09-001",
+        "correction": {
+          "en": "Full decay gives a pure ground state.",
+          "zh-CN": "完全衰减得到纯基态，并非完全混合态。",
+          "ms": "Pereputan penuh menghasilkan keadaan asas tulen."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check P′₁, γ=0.3",
+        "zh-CN": "通过实验验证 P′₁, γ=0.3",
+        "ms": "Gunakan model untuk menyemak P′₁, γ=0.3"
+      },
+      "academic": [
+        "A5",
+        "A11"
+      ],
+      "github": [
+        "G1",
+        "G2",
+        "G6"
+      ]
+    },
+    {
+      "id": "QC-10-001",
+      "module": "M10",
+      "title": {
+        "en": "Three-bit repetition code",
+        "zh-CN": "三比特重复码",
+        "ms": "Kod pengulangan tiga bit"
+      },
+      "concept": {
+        "id": "C-QC-10-001",
+        "summary": {
+          "en": "Majority decoding fails after at least two independent flips.",
+          "zh-CN": "独立翻转至少两位时，多数表决失败。",
+          "ms": "Undian majoriti gagal apabila sekurang-kurangnya dua bit terbalik secara bebas."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-10-001-QC-09-001",
+          "concept": "C-QC-09-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-10-001",
+          "tex": "P_L=3p^2(1-p)+p^3"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-10-001",
+        "model": "majority"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-10-001",
+          "guide": {
+            "en": "Compare logical and physical error around p=0.5.",
+            "zh-CN": "比较 p 在 0.5 两侧时的逻辑与物理错误率。",
+            "ms": "Bandingkan ralat logik dan fizikal sekitar p=0.5."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-10-001",
+        "example": "0.5 → 0.5",
+        "python": "from math import *\ndef model(x):\n    return 3*x*x-2*x**3"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-10-001",
+          "text": {
+            "en": "Calculate P_L(0.1)",
+            "zh-CN": "计算 P_L(0.1)",
+            "ms": "Kira P_L(0.1)"
+          },
+          "answer": 0.028
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-10-001",
+        "correction": {
+          "en": "This code alone cannot correct phase noise.",
+          "zh-CN": "此码不能单独纠正相位噪声。",
+          "ms": "Kod ini sahaja tidak membetulkan ralat fasa."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check P_L(0.1)",
+        "zh-CN": "通过实验验证 P_L(0.1)",
+        "ms": "Gunakan model untuk menyemak P_L(0.1)"
+      },
+      "academic": [
+        "A7",
+        "A11"
+      ],
+      "github": [
+        "G25",
+        "G26",
+        "G38"
+      ]
+    },
+    {
+      "id": "QC-10-002",
+      "module": "M10",
+      "title": {
+        "en": "Parity syndromes",
+        "zh-CN": "奇偶校验综合征",
+        "ms": "Sindrom pariti"
+      },
+      "concept": {
+        "id": "C-QC-10-002",
+        "summary": {
+          "en": "Two adjacent parity checks locate one flipped bit in 000.",
+          "zh-CN": "用相邻两组奇偶校验定位 000 中的一位翻转。",
+          "ms": "Dua semakan pariti jiran mengesan satu balikan dalam 000."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-10-002-QC-10-001",
+          "concept": "C-QC-10-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-10-002",
+          "tex": "s=2(b_2\\oplus b_1)+(b_1\\oplus b_0)"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-10-002",
+        "model": "syndrome"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-10-002",
+          "guide": {
+            "en": "Compare errors 001 and 110. Compare their decoded words.",
+            "zh-CN": "比较错误 001 和 110 及其解码结果。",
+            "ms": "Bandingkan ralat 001 dan 110 serta hasil nyahkod."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-10-002",
+        "example": "s(001)=1",
+        "python": "from math import *\ndef model(x):\n    return ((x^(x>>1)) & 3)"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-10-002",
+          "text": {
+            "en": "Calculate s(010)",
+            "zh-CN": "计算 s(010)",
+            "ms": "Kira s(010)"
+          },
+          "answer": 3
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-10-002",
+        "correction": {
+          "en": "A shared syndrome cannot distinguish complementary errors.",
+          "zh-CN": "相同综合征无法区分互补错误。",
+          "ms": "Sindrom sama tidak membezakan ralat pelengkap."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check s(010)",
+        "zh-CN": "通过实验验证 s(010)",
+        "ms": "Gunakan model untuk menyemak s(010)"
+      },
+      "academic": [
+        "A7",
+        "A11"
+      ],
+      "github": [
+        "G25",
+        "G26",
+        "G38"
+      ]
+    },
+    {
+      "id": "QC-11-001",
+      "module": "M11",
+      "title": {
+        "en": "Cancel adjacent gates",
+        "zh-CN": "消去相邻量子门",
+        "ms": "Pembatalan get bersebelahan"
+      },
+      "concept": {
+        "id": "C-QC-11-001",
+        "summary": {
+          "en": "Each identical adjacent H pair compiles to identity on one wire.",
+          "zh-CN": "同一线路上相邻两个 H 可编译为恒等操作。",
+          "ms": "Setiap pasangan H bersebelahan pada wayar sama menjadi identiti."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-11-001-QC-05-004",
+          "concept": "C-QC-05-004"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-11-001",
+          "tex": "H^n=H^{n\\bmod 2}"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-11-001",
+        "model": "compile"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-11-001",
+          "guide": {
+            "en": "Increase gate count and compare the reduced circuit.",
+            "zh-CN": "增加门数，对比化简后的电路。",
+            "ms": "Tambah bilangan get dan bandingkan litar ringkas."
+          },
+          "lab": "Superposition"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-11-001",
+        "example": "H × 6 → I",
+        "python": "from math import *\ndef model(x):\n    return int(x)%2"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-11-001",
+          "text": {
+            "en": "Calculate H × 7 → H × ?",
+            "zh-CN": "计算 H × 7 → H × ?",
+            "ms": "Kira H × 7 → H × ?"
+          },
+          "answer": 1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-11-001",
+        "correction": {
+          "en": "An intervening noncommuting gate can prevent cancellation.",
+          "zh-CN": "中间插入不对易门可能阻止消去。",
+          "ms": "Get tidak kalis tukar di tengah boleh menghalang pembatalan."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check H × 7 → H × ?",
+        "zh-CN": "通过实验验证 H × 7 → H × ?",
+        "ms": "Gunakan model untuk menyemak H × 7 → H × ?"
+      },
+      "academic": [
+        "A1",
+        "A8"
+      ],
+      "github": [
+        "G22",
+        "G0",
+        "G2"
+      ]
+    },
+    {
+      "id": "QC-12-001",
+      "module": "M12",
+      "title": {
+        "en": "Coherent teleportation",
+        "zh-CN": "相干隐形传态",
+        "ms": "Teleportasi koheren"
+      },
+      "concept": {
+        "id": "C-QC-12-001",
+        "summary": {
+          "en": "Transfer a +i state through a shared Bell pair using controlled corrections.",
+          "zh-CN": "用共享贝尔对和受控纠正传送 +i 态。",
+          "ms": "Pindahkan keadaan +i melalui pasangan Bell dengan pembetulan terkawal."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-12-001-QC-06-001",
+          "concept": "C-QC-06-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-12-001",
+          "tex": "F_{q_2}=(1+y_2)/2"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-12-001",
+        "model": "teleport"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-12-001",
+          "guide": {
+            "en": "Step through the eight gates and compare sender and receiver.",
+            "zh-CN": "逐步执行八个门，比较发送端与接收端。",
+            "ms": "Langkah melalui lapan get dan bandingkan penghantar dengan penerima."
+          },
+          "lab": "Teleportation"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-12-001",
+        "example": "F₂(0)=0.5",
+        "python": "from qiskit import QuantumCircuit\nqc=QuantumCircuit(3)\nqc.h(0); qc.s(0); qc.h(1)\nqc.cx(1,2); qc.cx(0,1); qc.h(0)\nqc.cx(1,2); qc.cz(0,2)"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-12-001",
+          "text": {
+            "en": "Calculate F₂(8)",
+            "zh-CN": "计算 F₂(8)",
+            "ms": "Kira F₂(8)"
+          },
+          "answer": 1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-12-001",
+        "correction": {
+          "en": "The usual protocol also requires two classical bits.",
+          "zh-CN": "通常协议还需要传输两个经典比特。",
+          "ms": "Protokol biasa turut memerlukan dua bit klasik."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check F₂(8)",
+        "zh-CN": "通过实验验证 F₂(8)",
+        "ms": "Gunakan model untuk menyemak F₂(8)"
+      },
+      "academic": [
+        "A6",
+        "A12"
+      ],
+      "github": [
+        "G27",
+        "G0",
+        "G3"
+      ]
+    },
+    {
+      "id": "QC-12-002",
+      "module": "M12",
+      "title": {
+        "en": "Optical link loss",
+        "zh-CN": "光纤链路损耗",
+        "ms": "Kehilangan pautan optik"
+      },
+      "concept": {
+        "id": "C-QC-12-002",
+        "summary": {
+          "en": "Loss in decibels adds with length for uniform fiber.",
+          "zh-CN": "均匀光纤的分贝损耗随长度线性增加。",
+          "ms": "Kehilangan desibel bertambah mengikut panjang gentian seragam."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-12-002-QC-12-001",
+          "concept": "C-QC-12-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-12-002",
+          "tex": "T=10^{-0.2L/10}"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-12-002",
+        "model": "fiber"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-12-002",
+          "guide": {
+            "en": "Double the length and compare transmission.",
+            "zh-CN": "将长度加倍，比较透过率。",
+            "ms": "Gandakan panjang dan bandingkan penghantaran."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-12-002",
+        "example": "100 km → 0.01",
+        "python": "from math import *\ndef model(x):\n    return 10**(-0.02*x)"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-12-002",
+          "text": {
+            "en": "Calculate T(50 km)",
+            "zh-CN": "计算 T(50 km)",
+            "ms": "Kira T(50 km)"
+          },
+          "answer": 0.1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-12-002",
+        "correction": {
+          "en": "This omits detector inefficiency and dark counts.",
+          "zh-CN": "模型忽略探测效率与暗计数。",
+          "ms": "Model mengabaikan kecekapan pengesan dan kiraan gelap."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check T(50 km)",
+        "zh-CN": "通过实验验证 T(50 km)",
+        "ms": "Gunakan model untuk menyemak T(50 km)"
+      },
+      "academic": [
+        "A6",
+        "A12"
+      ],
+      "github": [
+        "G27",
+        "G0",
+        "G3"
+      ]
+    },
+    {
+      "id": "QC-13-001",
+      "module": "M13",
+      "title": {
+        "en": "BB84 interception",
+        "zh-CN": "BB84 截获重发",
+        "ms": "Pintasan BB84"
+      },
+      "concept": {
+        "id": "C-QC-13-001",
+        "summary": {
+          "en": "Random intercept and resend gives a quarter error among intercepted sifted bits.",
+          "zh-CN": "随机基截获重发会使被截获且基匹配的位平均有四分之一出错。",
+          "ms": "Pintasan dengan asas rawak memberi satu perempat ralat pada bit tertapis yang dipintas."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-13-001-QC-12-002",
+          "concept": "C-QC-12-002"
+        },
+        {
+          "id": "P-QC-13-001-QC-03-001",
+          "concept": "C-QC-03-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-13-001",
+          "tex": "Q=f/4"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-13-001",
+        "model": "bb84"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-13-001",
+          "guide": {
+            "en": "Vary the intercepted fraction and compare with a full BB84 batch.",
+            "zh-CN": "改变截获比例，与 BB84 批次对比。",
+            "ms": "Ubah pecahan pintasan dan bandingkan kelompok BB84."
+          },
+          "lab": "BB84"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-13-001",
+        "example": "f=0.4 → 0.1",
+        "python": "from math import *\ndef model(x):\n    return x/4"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-13-001",
+          "text": {
+            "en": "Calculate Q(f=1)",
+            "zh-CN": "计算 Q(f=1)",
+            "ms": "Kira Q(f=1)"
+          },
+          "answer": 0.25
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-13-001",
+        "correction": {
+          "en": "Zero observed errors in a short run cannot prove security.",
+          "zh-CN": "少量样本中没有错误不能证明安全。",
+          "ms": "Tiada ralat dalam sampel kecil tidak membuktikan keselamatan."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check Q(f=1)",
+        "zh-CN": "通过实验验证 Q(f=1)",
+        "ms": "Gunakan model untuk menyemak Q(f=1)"
+      },
+      "academic": [
+        "A6",
+        "A12"
+      ],
+      "github": [
+        "G27",
+        "G2",
+        "G4"
+      ]
+    },
+    {
+      "id": "QC-14-001",
+      "module": "M14",
+      "title": {
+        "en": "Nearest lattice point",
+        "zh-CN": "最近格点",
+        "ms": "Titik kekisi terdekat"
+      },
+      "concept": {
+        "id": "C-QC-14-001",
+        "summary": {
+          "en": "On an integer grid a target can be equally close to two points.",
+          "zh-CN": "目标在整数格上可能有两个等距最近点。",
+          "ms": "Sasaran mungkin sama dekat dengan dua titik pada grid integer."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-14-001-QC-01-002",
+          "concept": "C-QC-01-002"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-14-001",
+          "tex": "d(x)=\\min_{m\\in\\mathbb Z}|x-m|"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-14-001",
+        "model": "lattice"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-14-001",
+          "guide": {
+            "en": "Cross a half-integer and inspect the nearest point in two dimensions.",
+            "zh-CN": "跨过半整数，再对照二维格点。",
+            "ms": "Lintasi separuh integer dan bandingkan kekisi dua dimensi."
+          },
+          "lab": "PQC"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-14-001",
+        "example": "d(1.25)=0.25",
+        "python": "from math import *\ndef model(x):\n    return abs(x-round(x))"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-14-001",
+          "text": {
+            "en": "Calculate d(1.5)",
+            "zh-CN": "计算 d(1.5)",
+            "ms": "Kira d(1.5)"
+          },
+          "answer": 0.5
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-14-001",
+        "correction": {
+          "en": "Small Euclidean examples do not implement ML-KEM.",
+          "zh-CN": "低维几何例子不能实现 ML-KEM。",
+          "ms": "Contoh kecil ini bukan pelaksanaan ML-KEM."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check d(1.5)",
+        "zh-CN": "通过实验验证 d(1.5)",
+        "ms": "Gunakan model untuk menyemak d(1.5)"
+      },
+      "academic": [
+        "A13",
+        "A16",
+        "A17"
+      ],
+      "github": [
+        "G11",
+        "G8",
+        "G10"
+      ]
+    },
+    {
+      "id": "QC-14-002",
+      "module": "M14",
+      "title": {
+        "en": "ML-KEM encapsulation",
+        "zh-CN": "ML-KEM 密钥封装",
+        "ms": "Pengkapsulan ML-KEM"
+      },
+      "concept": {
+        "id": "C-QC-14-002",
+        "summary": {
+          "en": "Count ciphertext bytes for repeated ML-KEM-768 encapsulations.",
+          "zh-CN": "统计多次 ML-KEM-768 封装的密文字节数。",
+          "ms": "Kira bait teks sifer untuk beberapa pengkapsulan ML-KEM-768."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-14-002-QC-14-001",
+          "concept": "C-QC-14-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-14-002",
+          "tex": "B=1088n"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-14-002",
+        "model": "kem"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-14-002",
+          "guide": {
+            "en": "Check one ciphertext against the library and flip one bit.",
+            "zh-CN": "与标准库核对一次密文大小，再翻转一位。",
+            "ms": "Semak saiz teks sifer dalam pustaka dan balikkan satu bit."
+          },
+          "lab": "kem"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-14-002",
+        "example": "1 → 1088 B",
+        "python": "from math import *\ndef model(x):\n    return 1088*x"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-14-002",
+          "text": {
+            "en": "Calculate B(2)",
+            "zh-CN": "计算 B(2)",
+            "ms": "Kira B(2)"
+          },
+          "answer": 2176
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-14-002",
+        "correction": {
+          "en": "A ciphertext is not the shared secret.",
+          "zh-CN": "密文与共享秘密不同。",
+          "ms": "Teks sifer berbeza daripada rahsia bersama."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check B(2)",
+        "zh-CN": "通过实验验证 B(2)",
+        "ms": "Gunakan model untuk menyemak B(2)"
+      },
+      "academic": [
+        "A13",
+        "A16",
+        "A17"
+      ],
+      "github": [
+        "G11",
+        "G8",
+        "G10"
+      ]
+    },
+    {
+      "id": "QC-14-003",
+      "module": "M14",
+      "title": {
+        "en": "ML-DSA verification",
+        "zh-CN": "ML-DSA 签名验证",
+        "ms": "Pengesahan ML-DSA"
+      },
+      "concept": {
+        "id": "C-QC-14-003",
+        "summary": {
+          "en": "Count signature bytes when each message uses ML-DSA-44.",
+          "zh-CN": "计算逐条使用 ML-DSA-44 签名的字节开销。",
+          "ms": "Kira bait tandatangan bagi setiap mesej ML-DSA-44."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-14-003-QC-14-001",
+          "concept": "C-QC-14-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-14-003",
+          "tex": "B=2420n"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-14-003",
+        "model": "dsa"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-14-003",
+          "guide": {
+            "en": "Compare the library length and change the message before verification.",
+            "zh-CN": "核对标准库签名长度，验证前改动消息。",
+            "ms": "Semak panjang dan ubah mesej sebelum pengesahan."
+          },
+          "lab": "dsa"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-14-003",
+        "example": "1 → 2420 B",
+        "python": "from math import *\ndef model(x):\n    return 2420*x"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-14-003",
+          "text": {
+            "en": "Calculate B(2)",
+            "zh-CN": "计算 B(2)",
+            "ms": "Kira B(2)"
+          },
+          "answer": 4840
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-14-003",
+        "correction": {
+          "en": "A signature does not hide the message.",
+          "zh-CN": "签名不会隐藏消息。",
+          "ms": "Tandatangan tidak merahsiakan mesej."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check B(2)",
+        "zh-CN": "通过实验验证 B(2)",
+        "ms": "Gunakan model untuk menyemak B(2)"
+      },
+      "academic": [
+        "A13",
+        "A16",
+        "A17"
+      ],
+      "github": [
+        "G11",
+        "G8",
+        "G10"
+      ]
+    },
+    {
+      "id": "QC-14-004",
+      "module": "M14",
+      "title": {
+        "en": "Benchmark sampling",
+        "zh-CN": "基准采样",
+        "ms": "Pensampelan penanda aras"
+      },
+      "concept": {
+        "id": "C-QC-14-004",
+        "summary": {
+          "en": "One warm-up is excluded from the measured batch.",
+          "zh-CN": "测量批次排除一次预热。",
+          "ms": "Satu pemanasan dikecualikan daripada ukuran."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-14-004-QC-14-002",
+          "concept": "C-QC-14-002"
+        },
+        {
+          "id": "P-QC-14-004-QC-14-003",
+          "concept": "C-QC-14-003"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-14-004",
+          "tex": "N_{total}=n+1"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-14-004",
+        "model": "bench"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-14-004",
+          "guide": {
+            "en": "Change the batch size and measure actual latency in Benchmark.",
+            "zh-CN": "改变批次大小，进入性能测试测量实际延时。",
+            "ms": "Ubah saiz kelompok dan ukur kependaman sebenar."
+          },
+          "lab": "bench"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-14-004",
+        "example": "25 → 26",
+        "python": "from math import *\ndef model(x):\n    return x+1"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-14-004",
+          "text": {
+            "en": "Calculate Ntotal(5)",
+            "zh-CN": "计算 Ntotal(5)",
+            "ms": "Kira Ntotal(5)"
+          },
+          "answer": 6
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-14-004",
+        "correction": {
+          "en": "Call count does not predict latency.",
+          "zh-CN": "不能用调用次数推断实际延时。",
+          "ms": "Bilangan panggilan tidak meramal kependaman."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check Ntotal(5)",
+        "zh-CN": "通过实验验证 Ntotal(5)",
+        "ms": "Gunakan model untuk menyemak Ntotal(5)"
+      },
+      "academic": [
+        "A13",
+        "A16",
+        "A17"
+      ],
+      "github": [
+        "G11",
+        "G8",
+        "G10"
+      ]
+    },
+    {
+      "id": "QC-15-001",
+      "module": "M15",
+      "title": {
+        "en": "Parameter-shift gradient",
+        "zh-CN": "参数移位梯度",
+        "ms": "Kecerunan anjakan parameter"
+      },
+      "concept": {
+        "id": "C-QC-15-001",
+        "summary": {
+          "en": "For one RY gate, two shifted Z expectations give the derivative per radian.",
+          "zh-CN": "对一个 RY 门，两次移位后的 Z 期望值给出每弧度的导数。",
+          "ms": "Bagi satu get RY, dua jangkaan Z teranjak memberi terbitan per radian."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-15-001-QC-04-001",
+          "concept": "C-QC-04-001"
+        },
+        {
+          "id": "P-QC-15-001-QC-11-001",
+          "concept": "C-QC-11-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-15-001",
+          "tex": "f'(\\theta)=[f(\\theta+\\pi/2)-f(\\theta-\\pi/2)]/2"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-15-001",
+        "model": "shift"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-15-001",
+          "guide": {
+            "en": "Compare slope at zero and at a quarter turn.",
+            "zh-CN": "比较零度与四分之一圈的斜率。",
+            "ms": "Bandingkan cerun pada sifar dan suku pusingan."
+          },
+          "lab": "Superposition"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-15-001",
+        "example": "f′(0)=0",
+        "python": "from math import *\ndef model(x):\n    return -sin(radians(x))"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-15-001",
+          "text": {
+            "en": "Calculate f′(π/2), f=cos",
+            "zh-CN": "计算 f′(π/2), f=cos",
+            "ms": "Kira f′(π/2), f=cos"
+          },
+          "answer": -1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-15-001",
+        "correction": {
+          "en": "Different generators may need other shift rules.",
+          "zh-CN": "不同生成元可能需要不同移位规则。",
+          "ms": "Penjana lain mungkin memerlukan aturan lain."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check f′(π/2), f=cos",
+        "zh-CN": "通过实验验证 f′(π/2), f=cos",
+        "ms": "Gunakan model untuk menyemak f′(π/2), f=cos"
+      },
+      "academic": [
+        "A8",
+        "A14"
+      ],
+      "github": [
+        "G5",
+        "G34",
+        "G28"
+      ]
+    },
+    {
+      "id": "QC-16-001",
+      "module": "M16",
+      "title": {
+        "en": "Max-Cut on a triangle",
+        "zh-CN": "三角形最大割",
+        "ms": "Potongan maksimum segi tiga"
+      },
+      "concept": {
+        "id": "C-QC-16-001",
+        "summary": {
+          "en": "Score each binary partition by the number of crossing edges.",
+          "zh-CN": "用跨分区的边数评价每个二元划分。",
+          "ms": "Kira bilangan sisi yang merentasi setiap pembahagian binari."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-16-001-QC-07-001",
+          "concept": "C-QC-07-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-16-001",
+          "tex": "C=\\sum_{(i,j)}(b_i\\oplus b_j)"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-16-001",
+        "model": "cut"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-16-001",
+          "guide": {
+            "en": "Enumerate all eight assignments and compare complements.",
+            "zh-CN": "枚举八种赋值，并比较互补赋值。",
+            "ms": "Senaraikan lapan penetapan dan bandingkan pelengkap."
+          }
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-16-001",
+        "example": "C(000)=0",
+        "python": "from math import *\ndef model(x):\n    return 2*int(x not in (0,7))"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-16-001",
+          "text": {
+            "en": "Calculate max C",
+            "zh-CN": "计算 max C",
+            "ms": "Kira max C"
+          },
+          "answer": 2
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-16-001",
+        "correction": {
+          "en": "Enumeration is a classical reference without a speedup claim.",
+          "zh-CN": "穷举是经典基线，不代表量子加速。",
+          "ms": "Penilaian ini rujukan klasik tanpa tuntutan pecutan."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check max C",
+        "zh-CN": "通过实验验证 max C",
+        "ms": "Gunakan model untuk menyemak max C"
+      },
+      "academic": [
+        "A5",
+        "A18",
+        "A14"
+      ],
+      "github": [
+        "G29",
+        "G33",
+        "G30"
+      ]
+    },
+    {
+      "id": "QC-16-002",
+      "module": "M16",
+      "title": {
+        "en": "Variational energy",
+        "zh-CN": "变分能量",
+        "ms": "Tenaga variasi"
+      },
+      "concept": {
+        "id": "C-QC-16-002",
+        "summary": {
+          "en": "Estimate the energy of Z+X on a real qubit state.",
+          "zh-CN": "估计实振幅量子态在 Z+X 下的能量。",
+          "ms": "Anggar tenaga Z+X pada keadaan kubit nyata."
+        }
+      },
+      "prerequisites": [
+        {
+          "id": "P-QC-16-002-QC-15-001",
+          "concept": "C-QC-15-001"
+        }
+      ],
+      "formulas": [
+        {
+          "id": "F-QC-16-002",
+          "tex": "E=\\cos\\theta+\\sin\\theta"
+        }
+      ],
+      "visualization": {
+        "id": "V-QC-16-002",
+        "model": "energy"
+      },
+      "experiments": [
+        {
+          "id": "E-QC-16-002",
+          "guide": {
+            "en": "Search the energy minimum then compare to −√2.",
+            "zh-CN": "搜索能量最小值，再与 −√2 比较。",
+            "ms": "Cari tenaga minimum dan bandingkan dengan −√2."
+          },
+          "lab": "Superposition"
+        }
+      ],
+      "exercise": {
+        "id": "X-QC-16-002",
+        "example": "90° → 1",
+        "python": "from math import *\ndef model(x):\n    return cos(radians(x))+sin(radians(x))"
+      },
+      "questions": [
+        {
+          "id": "Q-QC-16-002",
+          "text": {
+            "en": "Calculate E(180°)",
+            "zh-CN": "计算 E(180°)",
+            "ms": "Kira E(180°)"
+          },
+          "answer": -1
+        }
+      ],
+      "misconception": {
+        "id": "M-QC-16-002",
+        "correction": {
+          "en": "This toy Hamiltonian is not molecular data.",
+          "zh-CN": "该教学哈密顿量不代表真实分子数据。",
+          "ms": "Hamiltonian ini bukan data molekul."
+        }
+      },
+      "objective": {
+        "en": "Use the model to check E(180°)",
+        "zh-CN": "通过实验验证 E(180°)",
+        "ms": "Gunakan model untuk menyemak E(180°)"
+      },
+      "academic": [
+        "A5",
+        "A18",
+        "A14"
+      ],
+      "github": [
+        "G29",
+        "G33",
+        "G30"
+      ]
+    }
+  ]
+}

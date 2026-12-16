@@ -1,19 +1,18 @@
-# QuantumLab · Professional Edition
-Local teaching build. Node 24.22.1 and npm 11 tested. From this directory in PowerShell:
+# QuantumLab cloud deployment
 
-```powershell
-npm.cmd ci
-npm.cmd test
-npm.cmd run dev
-```
+This release runs the QuantumLab web application, private course files and live classroom on a single Node 24 web service. The browser signs in with Google or a verification code sent to a school or personal mailbox. Anyone with access to a supported mailbox can register as a student. Email verification does not establish school membership. A course still requires enrollment. Staff privileges require an assigned role and Google authentication.
 
-Open http://127.0.0.1:3100 and keep the terminal running. Ctrl+C stops it. Dev rebuilds once per launch. For an existing build use npm.cmd start. Use the same port and hostname to retain browser storage. No account needed. legacy.html preserves the original attachment.
+## Deploy this branch
 
-## Student
-Pick Bell pair, predict the two bit strings, step back to H, advance, compare 1000 shots with repeated collapsed measurements. Reprepare clears the readout. The plus on a wire selects its target. Click a gate in the library to append or drag to a wire. Ctrl+C copies the last executed gate and Ctrl+V appends it. Save before navigating. Load with Restore on the same origin or import a circuit JSON. Reducing wire count removes affected gates. Undo restores them. Use Advanced to inspect matrices and Python. On mobile use Tools, Lab, Results and Actions.
+1. Use a new, empty Supabase project. Apply the eight SQL files under `supabase/migrations` in numeric order and then `supabase/cloud/009_verified_email.sql`. Run each migration once, as the project database owner. Keep the local installation separate. Do not import local users, courses, dumps or tokens.
+2. Create a Render web service using the `deploy/quantumlab-cloud` branch, Docker runtime, Free plan and `/healthz` as its health check. The supplied render.yaml selects Singapore. It requires the Supabase project URL and publishable key. The app reads the site origin from RENDER_EXTERNAL_URL. A custom domain must be configured as one exact HTTPS origin in QL_PUBLIC_ORIGIN. The service listens on PORT. Keep one instance for in-memory tickets and live room notifications.
+3. In Supabase Auth set the Site URL and allowed redirect to the exact web origin followed by a slash. Do not include a hash route, wildcard or local URL. Enable public signups, Google and email verification. Disable anonymous sign-in, phone, automatic email confirmation and unrelated identity providers.
+4. Use an external Web OAuth client. Add the exact Supabase callback shown in the Google provider panel, typically `https://<project-ref>.supabase.co/auth/v1/callback`. Save the Google client ID and secret only in Supabase Auth. Do not restrict the hosted domain. Schools can manage Workspace permission independently.
+5. Configure the verified sender and SMTP relay from the Brevo transactional settings in Supabase Auth. The SMTP key belongs in the SMTP password field. Set both **Confirm signup** and **Magic Link or OTP** templates to include `{{ .Token }}`. Use a short validity period and enforce delivery limits in Supabase. Set QL_EMAIL_OTP to 1 after the sender and templates are configured. Disable both the provider and the flag together for a Google-only installation. The web service never needs an SMTP password, a Google secret or an administrative database key.
+6. Verify /healthz, /auth/config, a Google account, delivery and confirmation at an independent mailbox, invalid codes, reload, logout and Back. Test with an approved school account when possible. Confirm private assets, APIs and WebSockets reject visitors without a valid session. A healthy web process alone does not verify external services.
 
-## Lecturer
-Present enlarges text. Demonstrate interference before measuring. Compare BB84 with and without Eve over several batches. Use only synthetic messages in PQC. Print results via browser Save as PDF. For local live teaching and verified accounts follow [Supabase setup](docs/SUPABASE_SETUP.md) before building. The guest build omits Classroom. See [Lecturer guide](docs/LECTURER_GUIDE.md) and [Student guide](docs/STUDENT_GUIDE.md).
+## Operating notes
 
-## Validation and deployment
-npm run build checks types and compiles. npm run lint currently checks types only. With Edge installed and port free, create ../work and run node browser.mjs. For references install qiskit qiskit-aer pytest then run python -m pytest test_reference.py. Docker Compose alternative: docker compose up --build. Local use only. Read [implementation status](docs/IMPLEMENTATION_STATUS.md), [evidence](docs/TEST_REPORT.md) and [limitations](docs/KNOWN_LIMITATIONS.md) before evaluation.
+The cloud database is independent of the developer's computer. Free hosting can sleep when idle. Low-activity Supabase projects may pause. Check mail quotas and spam filtering before a class. Keep the service origin and redirect allowlist in sync. Avoid publishing callback query strings or secret values in logs. See [Render](https://render.com/docs/free), [Supabase Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google), [email OTP](https://supabase.com/docs/guides/auth/auth-email-passwordless), [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) and [Google Workspace controls](https://support.google.com/edu/classroom/answer/11081157).
+
+This branch contains the application deployment snapshot and third-party notices. Keep it separate from the development branch.

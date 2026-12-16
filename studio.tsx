@@ -61,6 +61,15 @@ const presets: Record<string, [number, string, string]> = {
     "H0 H1 CZ10 H0 H1 X0 X1 CZ10 X0 X1 H0 H1",
     tx("Mark 11 by phase, then reflect about the uniform state."),
   ],
+  "Double H": [
+    1,
+    "H0 H0",
+    tr(
+      "Step back to see the superposition. The second H cancels the amplitude of |1⟩.",
+      "退回一步观察叠加态。第二个 H 让 |1⟩ 的振幅相消。",
+      "Undur untuk melihat superposisi. H kedua membatalkan amplitud |1⟩.",
+    ),
+  ],
 };
 function preset(name: string): Circuit {
   let [n, s] = presets[name];
@@ -187,9 +196,14 @@ function Experiment({ owner }: { owner: string }) {
     download("circuit.svg", svg + "</svg>");
   }
   const [sheet, toggle] = state(false),
-    [stack, set] = state([preset("Superposition")]),
+    [initial] = state(() => {
+      const name =
+        new URLSearchParams(location.hash.split("?")[1]).get("preset") || "";
+      return Object.hasOwn(presets, name) ? name : "Superposition";
+    }),
+    [stack, set] = state([preset(initial)]),
     [pos, P] = state(0),
-    [step, S] = state(1),
+    [step, S] = state(stack[0].ops.length),
     [q, Q] = state(0),
     [c, K] = state(1),
     [d, D] = state(2),
@@ -203,7 +217,7 @@ function Experiment({ owner }: { owner: string }) {
     [msg, U] = state(""),
     [left, L] = state(20),
     [right, R] = state(30),
-    [title, H] = state("Superposition"),
+    [title, H] = state(initial),
     [shots, J] = state(100),
     [collapsed, W] = state<number | null>(null);
   const circ = stack[pos],
@@ -426,10 +440,10 @@ function Experiment({ owner }: { owner: string }) {
               <option key={x} value={x}>
                 {tr(
                   x,
-                  "叠加态|贝尔对|相位翻转|GHZ 态|量子隐形传态|超密编码|Deutsch–Jozsa 算法|Grover 搜索".split(
+                  "叠加态|贝尔对|相位翻转|GHZ 态|量子隐形传态|超密编码|Deutsch–Jozsa 算法|Grover 搜索|两次 H 门".split(
                     "|",
                   )[i],
-                  "Superposisi|Pasangan Bell|Balikan fasa|Keadaan GHZ|Teleportasi|Pengekodan superpadat|Deutsch–Jozsa|Carian Grover".split(
+                  "Superposisi|Pasangan Bell|Balikan fasa|Keadaan GHZ|Teleportasi|Pengekodan superpadat|Deutsch–Jozsa|Carian Grover|Dua H".split(
                     "|",
                   )[i],
                 )}

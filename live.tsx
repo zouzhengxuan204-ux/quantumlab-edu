@@ -35,12 +35,13 @@ export default function Live({
           M(t("Session unavailable", "课堂不可用", "Sesi tidak tersedia")),
         );
     async function connect() {
-      const token = (await db!.auth.getSession()).data.session?.access_token;
-      if (!active || !token) return;
+      if (!active) return;
       const ws = (socket.current = new WebSocket(
-        "ws://" + location.host + "/live",
+        (location.protocol === "https:" ? "wss://" : "ws://") +
+          location.host +
+          "/live?" +
+          new URLSearchParams({ course, room }),
       ));
-      ws.onopen = () => ws.send(JSON.stringify({ token, room, course }));
       ws.onmessage = load;
       ws.onclose = () => {
         if (active) timer = window.setTimeout(connect, 1800);

@@ -1,77 +1,20 @@
 import { useState } from "react";
 import { tr } from "./language";
-export const registry = [
-  "scalar dilation",
-  "ordered components and norm",
-  "complex plane and modulus",
-  "reflection in the real axis",
-  "matrix element selector",
-  "row by column products",
-  "identity input and image",
-  "norm-preserving rotation",
-  "projection and overlap",
-  "Kronecker product grid",
-  "Born probabilities",
-  "unit direction and zero exception",
-  "ket and binary index",
-  "conjugate transpose",
-  "common phasor pair",
-  "phase and interference outputs",
-] as const;
+import { foundations as registry } from "./curriculum/models";
+import { foundationResult } from "./curriculum/foundations";
 export default function Visual({ i }: { i: number }) {
   const [u, U] = useState(3),
     [v, V] = useState(4),
-    t = (u * Math.PI) / 6,
-    c = Math.cos(t),
-    s = Math.sin(t),
-    r = Math.hypot(u, v),
-    f = (n: number) => Number(n.toFixed(3)),
-    a = Math.floor(Math.abs(u)) % 2,
-    b = Math.floor(Math.abs(v)) % 2;
-  const [formula, values] = (
-    [
-      ["a(1,2) = (" + u + ", " + 2 * u + ")", [u, 2 * u]],
-      ["‖v‖ = √(" + u * u + " + " + v * v + ") = " + f(r), [u, v]],
-      ["|z|² = " + f(r * r), [u, v]],
-      ["z* = " + u + " − (" + v + ")i", [u, -v]],
-      ["A[" + (a + 1) + "," + (b + 1) + "] = " + (2 * a + b + 1), [1, 2, 3, 4]],
-      [
-        "AB → (" + (3 * u + 4 * v) + ", " + (u + 2 * v) + ")",
-        [3 * u + 4 * v, u + 2 * v],
-      ],
-      ["I · (" + u + ", " + v + ") = (" + u + ", " + v + ")", [u, v]],
-      ["R(t) · (1,0) → (" + f(c) + ", " + f(s) + ") · ‖ψ‖² = 1", [c, s]],
-      ["(1,0) · (cos t,sin t) = " + f(c), [c, 0]],
-      [
-        "|" + a + "⟩ ⊗ |" + b + "⟩ = |" + a + b + "⟩",
-        [0, 1, 2, 3].map((k) => +(k === 2 * a + b)),
-      ],
-      [
-        "P(0) = (" + f(u / 6) + ")² ≈ " + f((u / 6) ** 2),
-        [(u / 6) ** 2, 1 - (u / 6) ** 2],
-      ],
-      [
-        r
-          ? "v / ‖v‖ = (" + f(u / r) + ", " + f(v / r) + ")"
-          : tr(
-              "Zero has no direction",
-              "零向量不能归一化",
-              "Vektor sifar tidak boleh dinormalkan",
-            ),
-        r ? [u / r, v / r] : [0, 0],
-      ],
-      [
-        "|" + a + b + "⟩ ↔ " + (2 * a + b),
-        [0, 1, 2, 3].map((k) => +(k === 2 * a + b)),
-      ],
-      ["⟨ψ| = (" + u + ", " + -v + "i) · ⟨ψ|ψ⟩ = " + f(r * r), [u, -v]],
-      ["t = " + u * 30 + "° · eⁱᵗ |+⟩ · P(0) = P(1) = ½", [0.5, 0.5]],
-      [
-        "H (|0⟩ + eⁱᵗ|1⟩)/√2 · P(0) = " + f((1 + c) / 2),
-        [(1 + c) / 2, (1 - c) / 2],
-      ],
-    ] as [string, number[]][]
-  )[i];
+    { a, b, c, s, formula, values, f } = foundationResult(
+      i,
+      u,
+      v,
+      tr(
+        "Zero has no direction",
+        "零向量不能归一化",
+        "Vektor sifar tidak boleh dinormalkan",
+      ),
+    );
   const angle = [7, 8, 14, 15].includes(i),
     binary = [4, 9, 12].includes(i),
     scale = Math.max(1, ...values.map(Math.abs)),

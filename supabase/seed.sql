@@ -1,2 +1,0 @@
--- Intentionally no credentials or role grants.
--- Real test users are registered via authcheck.mjs on the isolated local stack.

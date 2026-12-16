@@ -1,0 +1,203 @@
+.plannerTabs {
+  display: none;
+}
+article.academy > .planner,
+.school .planner {
+  margin: 14px 0;
+  padding: clamp(12px, 2vw, 22px);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.planner .planTitle {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+.planner .planBar,
+.planner .planActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.planner .planBar {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.planner .planBar select {
+  max-width: 100%;
+  min-width: 0;
+}
+.planner .planGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.planner .planGrid > div {
+  min-width: 0;
+}
+.planner input:not([type="checkbox"]),
+.planner select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+.planner .planGrid input,
+.planner .planGrid select {
+  width: 100%;
+  margin: 5px 0;
+}
+.planner .planGrid label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.planner .planList {
+  max-height: 318px;
+  overflow: auto;
+  overscroll-behavior: auto;
+  scrollbar-width: thin;
+  margin: 8px 0;
+  padding: 0 3px;
+}
+.planner .addStep,
+.planner .planList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 9px 4px;
+  min-height: 50px;
+  white-space: normal;
+  line-height: 1.35;
+}
+.planner .addStep:hover:not(:disabled) {
+  background: var(--panel);
+}
+.planner .addStep:disabled {
+  opacity: 1;
+  color: var(--muted);
+  cursor: default;
+}
+.planner .addStep span:last-child,
+.planner b,
+.planner .planNumber {
+  color: var(--a);
+}
+.planner .planList small {
+  display: block;
+  font: 11px monospace;
+  letter-spacing: 0.03em;
+  margin: 3px 0;
+}
+.planner .stepTools {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
+}
+.planner .stepTools button {
+  min-width: 32px;
+  padding: 5px 8px;
+  margin: 0;
+  font-size: 16px;
+}
+.planner .planHint {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.planner .planHint button {
+  color: var(--a);
+}
+.planner .planActions {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.planner .planActions button {
+  margin: 0;
+}
+.planner .publishPanel {
+  padding: 12px;
+  border: 1px solid var(--a);
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.planner .publishPanel input[type="number"] {
+  width: 6em;
+  margin: 4px;
+}
+.planner .publishPanel label {
+  display: block;
+  margin: 10px 0;
+}
+.planner .planList button:focus-visible {
+  outline: 2px solid var(--a);
+  outline-offset: -2px;
+}
+.planner [role="status"] {
+  margin-top: 10px;
+}
+.pathSummary {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pathSummary progress {
+  accent-color: var(--a);
+  margin-inline: 10px;
+  max-width: 48%;
+}
+@media (max-width: 760px) {
+  .plannerTabs {
+    display: flex;
+    gap: 6px;
+  }
+  .plannerTabs button {
+    flex: 1;
+  }
+  .plannerTabs [aria-pressed="true"] {
+    border-color: var(--a);
+    color: var(--a);
+  }
+  .planGrid[data-arrange="true"] > div:first-child,
+  .planGrid[data-arrange="false"] > div:last-child {
+    display: none;
+  }
+  .planner .planGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .planner .planList {
+    max-height: 245px;
+  }
+  .planner .stepTools button {
+    min-width: 34px;
+    min-height: 38px;
+    padding: 4px;
+  }
+  .planner .planBar select {
+    width: 100%;
+  }
+  .planner .planActions button {
+    flex-grow: 1;
+  }
+  .planner .planGrid .planList li {
+    flex-wrap: wrap;
+  }
+  .planner .stepTools {
+    margin-left: auto;
+  }
+}

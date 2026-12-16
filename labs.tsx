@@ -1,368 +1,11 @@
-import { Guide } from "./guide";
-import { db, useOwner } from "./session";
+import { Academy, Progress } from "./academy";
+import { useOwner } from "./session";
 import Lattice from "./lattice";
 import { tx } from "./i18n";
-import { useParams } from "react-router-dom";
 import { useState as state, useEffect } from "react";
-import { MathView, download } from "./ui";
+import { download } from "./ui";
 import type { bench } from "./crypto";
-import Visual from "./visual";
-import Gates from "./gates";
-import { copy, titles, tr } from "./language";
-const lessons: [string, string, string, string, number][] = [
-  [
-    "Scalars",
-    "Scale each entry by the same number.",
-    "a(1,2)=(a,2a)",
-    "Second entry when a = 3?",
-    6,
-  ],
-  [
-    "Vectors",
-    "Ordered entries describe a direction and magnitude.",
-    "\\|(3,4)\\|=\\sqrt{9+16}",
-    "Length of (3,4)?",
-    5,
-  ],
-  [
-    "Complex numbers",
-    "Square each component and add to get squared magnitude.",
-    "|a+bi|^2=a^2+b^2",
-    "Squared magnitude of 1+i?",
-    2,
-  ],
-  [
-    "Conjugates",
-    "Reverse the imaginary component.",
-    "(a+bi)^*=a-bi",
-    "Imaginary coefficient after conjugating 2+3i?",
-    -3,
-  ],
-  [
-    "Matrices",
-    "Read the row first and column second, starting at one.",
-    "A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}",
-    "Entry in row 2, column 1?",
-    3,
-  ],
-  [
-    "Matrix multiplication",
-    "Each output cell pairs a row with a column.",
-    "(AB)_{ij}=\\sum_k A_{ik}B_{kj}",
-    "Dot product of (1,2) and (3,4)?",
-    11,
-  ],
-  [
-    "Identity",
-    "The diagonal preserves each component.",
-    "Iv=v",
-    "First component of I(4,5)ᵀ?",
-    4,
-  ],
-  [
-    "Unitary matrices",
-    "A gate preserves length because its adjoint undoes it.",
-    "U^\\dagger U=I",
-    "Squared norm after H on |0⟩?",
-    1,
-  ],
-  [
-    "Inner products",
-    "Conjugate the first vector before multiplying.",
-    "\\langle u|v\\rangle=\\sum u_i^*v_i",
-    "Overlap of |0⟩ and |1⟩?",
-    0,
-  ],
-  [
-    "Tensor products",
-    "Pair every component with every other component.",
-    "|1\\rangle\\otimes|0\\rangle=|10\\rangle",
-    "Decimal index of |10⟩?",
-    2,
-  ],
-  [
-    "Probability",
-    "Square magnitude to predict frequency.",
-    "P(k)=|a_k|^2",
-    "Probability for amplitude −0.5?",
-    0.25,
-  ],
-  [
-    "Normalization",
-    "Divide by the vector length.",
-    "(3,4)/5=(0.6,0.8)",
-    "First normalized component?",
-    0.6,
-  ],
-  [
-    "Dirac notation",
-    "Each ket labels a basis vector.",
-    "|01\\rangle=|0\\rangle\\otimes|1\\rangle",
-    "Value of the rightmost bit?",
-    1,
-  ],
-  [
-    "Bras and kets",
-    "A bra is the conjugate transpose of a ket.",
-    "\\langle 0|0\\rangle=1",
-    "Overlap of |1⟩ with itself?",
-    1,
-  ],
-  [
-    "Global phase",
-    "Multiplying every amplitude by one phase preserves predictions.",
-    "|e^{iθ}a|^2=|a|^2",
-    "Probability of zero in −|0⟩?",
-    1,
-  ],
-  [
-    "Relative phase",
-    "H mixes signs. H then Z then H maps zero to one.",
-    "HZH=X",
-    "Start at zero. Which outcome always follows H, Z, H?",
-    1,
-  ],
-];
-function Academy({ owner }: { owner: string }) {
-  const [level, setLevel] = state(1),
-    [i, I] = state(
-      lessons[Number(localStorage.lesson)] ? Number(localStorage.lesson) : 15,
-    ),
-    [revision, reset] = state(0),
-    [dual, setDual] = state(localStorage.dual === "1"),
-    [a, A] = state(""),
-    [f, F] = state(""),
-    [x, X] = state(2),
-    [y, Y] = state(3),
-    [title, en, s, question, answer] = lessons[i],
-    desc = copy[2 * i] || en;
-  return (
-    <article>
-      <small>
-        {tr("ACADEMY / FOUNDATIONS", "学院 / 数学基础", "AKADEMI / ASAS")}
-      </small>
-      <h1>{titles[i] || title}</h1>
-      <select
-        aria-label={tr("Lesson", "课程", "Pelajaran")}
-        value={i}
-        onChange={(e) => {
-          I(+e.target.value);
-          localStorage.lesson = e.target.value;
-          F("");
-          A("");
-        }}
-      >
-        {lessons.map(([t], j) => (
-          <option key={t} value={j}>
-            {titles[j] || t}
-          </option>
-        ))}
-      </select>
-      <div className="flex">
-        {[
-          tx("Beginner"),
-          tr("Intermediate", "进阶", "Pertengahan"),
-          tx("Advanced"),
-        ].map((x, j) => (
-          <button
-            key={j}
-            aria-pressed={level === j}
-            className={level === j ? "on" : ""}
-            onClick={() => setLevel(j)}
-          >
-            {x}
-          </button>
-        ))}
-      </div>
-      <p>{desc}</p>
-      <Guide
-        i={i}
-        level={level}
-        previous={
-          i
-            ? titles[i - 1] || lessons[i - 1][0]
-            : tr("Arithmetic", "算术", "Aritmetik")
-        }
-      />
-      {level > 0 && <MathView s={s} />}
-      <label>
-        <input
-          type="checkbox"
-          checked={dual}
-          onChange={() => {
-            localStorage.dual = dual ? "0" : "1";
-            setDual(!dual);
-          }}
-        />
-        {tr("Bilingual", "双语", "Dwibahasa")}
-      </label>
-      {dual && (
-        <p>
-          {title} · {en}
-        </p>
-      )}
-      <Visual key={i + "-" + revision} i={i} />
-      <button
-        onClick={() => {
-          reset(revision + 1);
-          A("");
-          F("");
-          X(2);
-          Y(3);
-        }}
-      >
-        {tx("Reset")}
-      </button>
-      <Gates />
-      <h3>{tr("Predict", "预测", "Ramalkan")}</h3>
-      <p>{copy[2 * i + 1] || question}</p>
-      <input
-        id="prediction"
-        aria-label={copy[2 * i + 1] || question}
-        type="number"
-        value={a}
-        onChange={(e) => A(e.target.value)}
-      />
-      <button
-        disabled={!a}
-        onClick={async () => {
-          let ok = +a === answer;
-          F(
-            (ok
-              ? tr("Correct. ", "正确。", "Betul. ")
-              : tr("Try again. ", "再试一次。", "Cuba lagi. ")) + desc,
-          );
-          if (!owner)
-            localStorage.setItem("quiz" + i, JSON.stringify({ a, ok }));
-          else {
-            const { error } = await db!
-              .from("foundation_answers")
-              .upsert(
-                { topic: i, answer: a, owner },
-                { onConflict: "owner,topic" },
-              );
-            F(
-              (prev) =>
-                prev +
-                (error
-                  ? tr(
-                      " · Save failed, retry",
-                      " · 保存失败，请重试",
-                      " · Gagal menyimpan",
-                    )
-                  : tr(" · Synced", " · 已同步", " · Disegerakkan")),
-            );
-          }
-        }}
-      >
-        {tr("Check answer", "检查答案", "Semak jawapan")}
-      </button>
-      <p role="status">{f}</p>
-      {i === 5 && (
-        <>
-          <h3>{tr("Matrix workbench", "矩阵工作台", "Meja matriks")}</h3>
-          {[x, y].map((v, j) => (
-            <label key={j}>
-              Entry {j + 1} · {v}
-              <input
-                type="range"
-                min="-5"
-                max="5"
-                value={v}
-                onChange={(e) => (j ? Y : X)(+e.target.value)}
-              />
-            </label>
-          ))}
-          <MathView
-            s={
-              "\\begin{pmatrix}" +
-              x +
-              "&" +
-              y +
-              "\\\\0&1\\end{pmatrix}\\begin{pmatrix}3&1\\\\4&2\\end{pmatrix}=\\begin{pmatrix}" +
-              (3 * x + 4 * y) +
-              "&" +
-              (x + 2 * y) +
-              "\\\\4&2\\end{pmatrix}"
-            }
-          />
-          <p>
-            Row 1 × column 1 → ({x}) × 3 + ({y}) × 4 = {3 * x + 4 * y}
-          </p>
-          <p>
-            Row 1 × column 2 → ({x}) × 1 + ({y}) × 2 = {x + 2 * y}
-          </p>
-        </>
-      )}
-    </article>
-  );
-}
-function Progress({ owner }: { owner: string }) {
-  const [answers, set] = state<Record<number, string>>({}),
-    [status, S] = state(owner ? "…" : "");
-  useEffect(() => {
-    if (!owner) return;
-    let active = true;
-    db!
-      .from("foundation_answers")
-      .select("topic,answer")
-      .eq("owner", owner)
-      .then(({ data, error }) => {
-        if (!active) return;
-        if (!error)
-          set(Object.fromEntries(data.map((r) => [r.topic, r.answer])));
-        S(error ? tr("Sync failed", "同步失败", "Gagal disegerakkan") : "");
-      });
-    return () => {
-      active = false;
-    };
-  }, [owner]);
-  if (status) return <article role="status">{status}</article>;
-  return (
-    <article>
-      <h1>
-        {owner
-          ? tr("My progress", "我的进度", "Kemajuan saya")
-          : tx("Guest notebook")}
-      </h1>
-      <p>
-        {owner
-          ? tr(
-              "Last answer per topic · Supabase",
-              "各课最近一次作答 · Supabase",
-              "Jawapan terakhir setiap topik · Supabase",
-            )
-          : tx("Stored in this browser. Last answer per topic.")}
-      </p>
-      {lessons.map(([t], i) => {
-        let r = owner
-          ? answers[i]
-            ? { ok: +answers[i] === lessons[i][4], a: answers[i] }
-            : null
-          : JSON.parse(localStorage.getItem("quiz" + i) || "null");
-        return (
-          <div key={t}>
-            {titles[i] || t} ·{" "}
-            {r
-              ? r.ok
-                ? tr("Complete", "已完成", "Selesai")
-                : tr("Review", "复习", "Ulang kaji") + " · " + r.a
-              : tr("Unattempted", "未作答", "Belum dicuba")}
-          </div>
-        );
-      })}
-      <h3>
-        {tx("Explain your observations")} ·{" "}
-        {tr("This browser only", "仅保存在本机", "Pelayar ini sahaja")}
-      </h3>
-      <textarea
-        aria-label={tx("Explain your observations")}
-        defaultValue={localStorage["notes" + owner]}
-        onChange={(e) => (localStorage["notes" + owner] = e.target.value)}
-      />
-    </article>
-  );
-}
+import { tr } from "./language";
 const bit = () => Math.floor(Math.random() * 2);
 function simulateBB(eve: boolean, noise: number) {
   return Array.from({ length: 64 }, () => {
@@ -528,7 +171,10 @@ function BB() {
   );
 }
 function PQC() {
-  const [mode, setMode] = state(0);
+  const lab = new URLSearchParams(location.hash.split("?")[1]).get("demo");
+  const [mode, setMode] = state(
+    lab === "bench" ? 2 : lab === "kem" || lab === "dsa" ? 1 : 0,
+  );
   const [names, L] = state<string[]>([]),
     [name, N] = state(""),
     [changed, C] = state(false),
@@ -543,7 +189,11 @@ function PQC() {
       .then((r) => r.json())
       .then((a) => {
         L(a);
-        N(a[0]);
+        N(
+          a.find(
+            (s: string) => s === (lab === "dsa" ? "ml-dsa-44" : "ml-kem-768"),
+          ) || a[0],
+        );
         S(
           a.length
             ? ""
@@ -767,8 +417,7 @@ function PQC() {
     </article>
   );
 }
-export default function Labs() {
-  const { lab } = useParams();
+export default function Labs({ lab }: { lab: string }) {
   const owner = useOwner();
   if (owner === undefined) return <article role="status">…</article>;
   return lab === "PQC" ? (

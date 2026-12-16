@@ -1,8 +1,0 @@
-# Known limitations
-
-- The measured envelope is 1–5 wires, 64 operations. Single local post-preparation noise, joint Z projection and ideal unitary prefixes only. No physical hardware, mid-circuit adaptive measurement or arbitrary noise schedules. Entropy is shown only for a pure joint preparation.
-- Short lessons have guided examples and formative questions. Many still need detailed derivations, independent exercises and individual bibliographies. Geometry primitives are shared. Some UI strings and scientific terms remain English. Translation quality awaits native subject review.
-- The notebook stores the latest answer per topic on the account. Notes, one circuit slot and guest work remain on the browser. Local account namespacing is not a privacy boundary against other users of the same browser profile.
-- Quizzes use equally weighted trimmed text comparisons. No semantic grading, timed exams, randomized item bank, multi-marker workflows or institutional gradebook integration. Retained attempts begin with migration 004. Live polls have three fixed choices. A single-process server and local origin restrict classroom scope.
-- ML-KEM and ML-DSA use runtime crypto. No SLH-DSA execution in the tested implementation. Lattice search, the hybrid diagram and BB84 including its fixed XOR demonstration are teaching aids. No secret key or protocol should be taken from them.
-- No hosted Supabase, production deployment, scale trial, physical device lab, screen-reader audit, independent security review, Firefox or WebKit run. Client bundle warnings remain. GitHub tree rate limits prevented systematic upstream test-file verification. Direct FIPS 203 retrieval failed, the official search record was used.
